@@ -1,4 +1,4 @@
-// ScreenSaver v0.3.2 · Build 7 · 2026-11-26 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Pre-Alpha (Phase 2)
 // Gemeinsame Teile: Einbindungen, Einstellungen, Monitore, Farbverläufe, LED-Matrix
 #pragma once
 
@@ -29,6 +29,7 @@
 #include <cwchar>
 #include <cstdint>
 #include <cstdlib>
+#include <cstring>
 #include <cwctype>
 #include <functional>
 #include <mutex>
@@ -52,13 +53,16 @@
 template <class T> static void SafeRelease (T*& p) { if (p) { p->Release(); p = nullptr; } }
 
 // Ressourcen-Nummern (siehe app.rc)
-enum { ResFontRegular = 101, ResFontBold = 102, ResLogo = 103 };
+enum { ResIcon = 1, ResFontRegular = 101, ResFontBold = 102, ResLogo = 103, ResAppLogo = 104 };
 
 // ---------------------------------------------------------------------------------------------
 // Einstellungen (Datei %APPDATA%\ScreenSaver\Einstellungen.ini)
 // ---------------------------------------------------------------------------------------------
 struct Settings
 {
+    int  mode       = 0;      // 0 Uhr, 1 Uhr und Datum, 2 Plasma, 3 Wellen, 4 Wechseln, 5 Laufschrift, 6 T.2.B
+    std::wstring scrollText = L"HOUSI · SCREENSAVER";   // Text der Laufschrift (max. 200 Zeichen)
+    int  scrollFont = 0;      // 0 Inter, 1 Over There, 2 Comic Sans MS, 3 Impact
     int  palette    = 0;      // 0 Regenbogen, 1 Feuer, 2 Eis, 3 Metal, 4 Grün
     int  speed      = 5;      // 1..10
     int  size       = 80;     // Gerätegrösse in Prozent des Bildschirms, 30..100
@@ -67,6 +71,11 @@ struct Settings
     bool autoUpdate = false;  // beim Öffnen der Einstellungen einmal nach Updates suchen
     std::wstring monitors;    // ausgewählte Monitore (Gerätenamen, getrennt durch ';'), leer = nur Hauptmonitor
 };
+
+static const wchar_t* kModeNames[] = { L"Uhr", L"Uhr + Datum", L"Plasma", L"Wellen", L"Wechseln", L"Laufschrift", L"T.2.B" };
+static const int kModeCount = 7;
+static const wchar_t* kT2BText = L"T  .  2  .  B";  // fester Lauftext des Modus T.2.B (mit Punkten und Leerschlägen)
+static const int kT2BFont = 3;                       // immer Impact (Index in kScrollFontNames)
 
 static const wchar_t* kPaletteNames[] = { L"Regenbogen", L"Feuer", L"Eis", L"Metal", L"Grün und Petrol" };
 static const int kPaletteCount = 5;
@@ -81,6 +90,37 @@ static std::wstring SettingsPath()
     // Übernahme der Einstellungen vom alten Namen "BildschirmschonerLED" (bis v0.3.1)
     if (GetFileAttributesW (ini.c_str()) == INVALID_FILE_ATTRIBUTES)
         CopyFileW ((std::wstring (dir) + L"\\BildschirmschonerLED\\Einstellungen.ini").c_str(), ini.c_str(), TRUE);
+
+    // Datei als UTF-16 führen, damit die Laufschrift jedes Zeichen speichern kann
+    // (Windows schreibt INI-Dateien nur dann in Unicode, wenn sie mit dieser Kennung beginnen)
+    HANDLE f = CreateFileW (ini.c_str(), GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (f != INVALID_HANDLE_VALUE)
+    {
+        const DWORD size = GetFileSize (f, nullptr);
+        std::string old (size, '\0');
+        DWORD got = 0;
+        if (size > 0)
+            ReadFile (f, old.data(), size, &got, nullptr);
+        const bool isUtf16 = got >= 2 && (unsigned char) old[0] == 0xFF && (unsigned char) old[1] == 0xFE;
+        if (! isUtf16)
+        {
+            std::wstring w;
+            if (got > 0)
+            {
+                const int n = MultiByteToWideChar (CP_ACP, 0, old.data(), (int) got, nullptr, 0);
+                w.resize ((size_t) n);
+                MultiByteToWideChar (CP_ACP, 0, old.data(), (int) got, w.data(), n);
+            }
+            SetFilePointer (f, 0, nullptr, FILE_BEGIN);
+            SetEndOfFile (f);
+            DWORD wr = 0;
+            const unsigned char bom[2] = { 0xFF, 0xFE };
+            WriteFile (f, bom, 2, &wr, nullptr);
+            if (! w.empty())
+                WriteFile (f, w.data(), (DWORD) (w.size() * sizeof (wchar_t)), &wr, nullptr);
+        }
+        CloseHandle (f);
+    }
     return ini;
 }
 
@@ -88,6 +128,14 @@ static Settings LoadSettings()
 {
     Settings s;
     const std::wstring p = SettingsPath();
+    s.mode       = std::clamp ((int) GetPrivateProfileIntW (L"Anzeige", L"Modus", 0, p.c_str()), 0, 6);
+    s.scrollFont = std::clamp ((int) GetPrivateProfileIntW (L"Laufschrift", L"Schrift", 0, p.c_str()), 0, 3);
+    {
+        wchar_t tb[512] = {};
+        GetPrivateProfileStringW (L"Laufschrift", L"Text", L"\x01", tb, 512, p.c_str());
+        if (std::wstring (tb) != L"\x01")
+            s.scrollText = tb;
+    }
     s.palette    = std::clamp ((int) GetPrivateProfileIntW (L"Anzeige", L"Palette", 0, p.c_str()), 0, kPaletteCount - 1);
     s.speed      = std::clamp ((int) GetPrivateProfileIntW (L"Anzeige", L"Tempo", 5, p.c_str()), 1, 10);
     s.size       = std::clamp ((int) GetPrivateProfileIntW (L"Anzeige", L"Groesse", 80, p.c_str()), 30, 100);
@@ -103,6 +151,9 @@ static Settings LoadSettings()
 static void SaveSettings (const Settings& s)
 {
     const std::wstring p = SettingsPath();
+    WritePrivateProfileStringW (L"Anzeige", L"Modus", std::to_wstring (s.mode).c_str(), p.c_str());
+    WritePrivateProfileStringW (L"Laufschrift", L"Schrift", std::to_wstring (s.scrollFont).c_str(), p.c_str());
+    WritePrivateProfileStringW (L"Laufschrift", L"Text", (L"\"" + s.scrollText + L"\"").c_str(), p.c_str());   // Anführungszeichen erhalten Leerzeichen
     WritePrivateProfileStringW (L"Anzeige", L"Palette", std::to_wstring (s.palette).c_str(), p.c_str());
     WritePrivateProfileStringW (L"Anzeige", L"Tempo", std::to_wstring (s.speed).c_str(), p.c_str());
     WritePrivateProfileStringW (L"Anzeige", L"Groesse", std::to_wstring (s.size).c_str(), p.c_str());
@@ -216,30 +267,53 @@ static const uint8_t kDigits[10][7] =
 
 static constexpr int kRows = 16, kCols = 64;
 
+// Jede LED hat eine Helligkeit (0 = aus, 1 = voll) und optional eine eigene Position im Farbverlauf
 struct LedMatrix
 {
-    bool on[kRows][kCols] = {};
+    float lv[kRows][kCols]  = {};
+    float pos[kRows][kCols] = {};
+    bool  customPos = false;      // true = pos[][] statt des Standard-Verlaufs verwenden
 
-    void set (int r, int c) { if (r >= 0 && r < kRows && c >= 0 && c < kCols) on[r][c] = true; }
+    void set (int r, int c, float v = 1.f)
+    {
+        if (r >= 0 && r < kRows && c >= 0 && c < kCols)
+            lv[r][c] = std::max (lv[r][c], std::clamp (v, 0.f, 1.f));
+    }
+
+    void block (int r0, int c0, int scale)
+    {
+        for (int sy = 0; sy < scale; ++sy)
+            for (int sx = 0; sx < scale; ++sx)
+                set (r0 + sy, c0 + sx);
+    }
 
     void digit (int d, int col0, int row0, int scale)
     {
         for (int y = 0; y < 7; ++y)
             for (int x = 0; x < 5; ++x)
                 if (kDigits[d][y] & (0x10 >> x))
-                    for (int sy = 0; sy < scale; ++sy)
-                        for (int sx = 0; sx < scale; ++sx)
-                            set (row0 + y * scale + sy, col0 + x * scale + sx);
+                    block (row0 + y * scale, col0 + x * scale, scale);
     }
 
     void colon (int col0, int row0, int scale)
     {
         for (int y : { 1, 5 })
-            for (int sy = 0; sy < scale; ++sy)
-                for (int sx = 0; sx < scale; ++sx)
-                    set (row0 + y * scale + sy, col0 + sx);
+            block (row0 + y * scale, col0, scale);
+    }
+
+    void dot (int col0, int row0, int scale)
+    {
+        block (row0 + 6 * scale, col0, scale);
     }
 };
+
+static void SecondsBar (LedMatrix& m, const SYSTEMTIME& st)
+{
+    const float secf = (float) st.wSecond + (float) st.wMilliseconds / 1000.f;
+    const int n = (int) std::floor (secf / 60.f * (float) kCols);
+    for (int c = 0; c < n; ++c)
+        m.set (15, c);
+}
 
 // Uhr "HH:MM" in doppelter Grösse (Zeilen 1..14), Doppelpunkt blinkt, Sekundenleiste in Zeile 15
 static void BuildClock (LedMatrix& m, const SYSTEMTIME& st, bool secondsBar)
@@ -252,12 +326,128 @@ static void BuildClock (LedMatrix& m, const SYSTEMTIME& st, bool secondsBar)
         m.colon (x + 24, 1, 2);
     m.digit (mi / 10, x + 28, 1, 2);
     m.digit (mi % 10, x + 40, 1, 2);
-
     if (secondsBar)
+        SecondsBar (m, st);
+}
+
+// Datum "TT.MM" in doppelter Grösse, darunter die Sekundenleiste
+static void BuildDate (LedMatrix& m, const SYSTEMTIME& st, bool secondsBar)
+{
+    const int d = st.wDay, mo = st.wMonth;
+    const int x = 4;                      // 4 Ziffern à 12 + 2 Punkte à 4 = 56 Spalten
+    m.digit (d / 10, x,      1, 2);
+    m.digit (d % 10, x + 12, 1, 2);
+    m.dot   (x + 24, 1, 2);
+    m.digit (mo / 10, x + 28, 1, 2);
+    m.digit (mo % 10, x + 40, 1, 2);
+    m.dot   (x + 52, 1, 2);
+    if (secondsBar)
+        SecondsBar (m, st);
+}
+
+// Plasma: weich wabernde Helligkeit, Farbe folgt dem Wert
+static void BuildPlasma (LedMatrix& m, float t)
+{
+    m.customPos = true;
+    for (int r = 0; r < kRows; ++r)
+        for (int c = 0; c < kCols; ++c)
+        {
+            const float x = (float) c / 8.f, y = (float) r / 4.f;
+            float v = std::sin (x + t)
+                    + std::sin ((y + t * 0.7f) * 1.3f)
+                    + std::sin ((x + y + t * 0.5f) * 0.8f)
+                    + std::sin (std::sqrt ((x - 4.f) * (x - 4.f) + (y - 2.f) * (y - 2.f)) * 1.5f - t * 1.2f);
+            v = v * 0.125f + 0.5f;                       // 0..1
+            m.lv[r][c]  = std::clamp ((v - 0.18f) * 1.35f, 0.f, 1.f);
+            m.pos[r][c] = v * 0.9f;
+        }
+}
+
+// Wellen: 16 Balken wie ein Equalizer, Höhe aus überlagerten Wellen, oberste LED weich
+static void BuildWaves (LedMatrix& m, float t)
+{
+    m.customPos = true;
+    for (int b = 0; b < 16; ++b)
     {
-        const float secf = (float) st.wSecond + (float) st.wMilliseconds / 1000.f;
-        const int n = (int) std::floor (secf / 60.f * (float) kCols);
-        for (int c = 0; c < n; ++c)
-            m.set (15, c);
+        const float fb = (float) b;
+        float h = 0.5f
+                + 0.22f * std::sin (t * 1.9f + fb * 0.55f)
+                + 0.16f * std::sin (t * 3.3f - fb * 0.9f)
+                + 0.10f * std::sin (t * 5.7f + fb * 1.7f);
+        h = std::clamp (h, 0.04f, 1.f) * (float) kRows;
+        for (int r = 0; r < kRows; ++r)
+        {
+            const float fromBottom = (float) (kRows - 1 - r);
+            const float v = std::clamp (h - fromBottom, 0.f, 1.f);
+            for (int k = 0; k < 3; ++k)
+            {
+                const int c = b * 4 + k;
+                m.set (r, c, v);
+                m.pos[r][c] = fromBottom / (float) kRows * 0.7f + fb / 16.f * 0.2f;
+            }
+        }
+    }
+}
+
+// Laufschrift: fertig gerasterter Text (Spalten x 16 Zeilen, siehe Gfx.h) läuft von rechts nach links durch
+static void BuildScroll (LedMatrix& m, const std::vector<float>& strip, int cols, double t, int speed)
+{
+    if (cols <= 0 || (int) strip.size() < cols * kRows)
+        return;
+    const double cps = 6.0 + (double) speed * 2.0;                 // Spalten pro Sekunde
+    const int period = cols + kCols;                                // Text kommt rechts herein und verlässt links
+    const int off = (int) std::fmod (t * cps, (double) period);
+    for (int c = 0; c < kCols; ++c)
+    {
+        const int sc = c + off - kCols;
+        if (sc < 0 || sc >= cols)
+            continue;
+        for (int r = 0; r < kRows; ++r)
+            m.set (r, c, strip[(size_t) (r * cols + sc)]);
+    }
+}
+
+// Inhalt je Modus. t = Sekunden seit Start, speed 1..10
+// strip = eigener Lauftext, strip2 = fester Lauftext T.2.B (beide fertig gerastert, siehe Gfx.h)
+static void BuildContent (LedMatrix& m, int mode, double t, int speed, bool secondsBar,
+                          const std::vector<float>* strip = nullptr, int stripCols = 0,
+                          const std::vector<float>* strip2 = nullptr, int strip2Cols = 0)
+{
+    SYSTEMTIME st {};
+    GetLocalTime (&st);
+    const float at = (float) t * (0.25f + (float) speed * 0.12f);   // Animationszeit
+
+    if (mode == 4)
+    {
+        // Wechseln: Uhr 30 s, Plasma 20 s, Laufschrift 25 s (falls Text vorhanden), Uhr + Datum 30 s, Wellen 20 s, T.2.B 15 s
+        int seq[6], dur[6], n = 0;
+        auto add = [&] (int md, int d) { seq[n] = md; dur[n] = d; ++n; };
+        add (0, 30); add (2, 20);
+        if (strip && stripCols > 0) add (5, 25);
+        add (1, 30); add (3, 20);
+        if (strip2 && strip2Cols > 0) add (6, 15);
+        int total = 0;
+        for (int i = 0; i < n; ++i) total += dur[i];
+        int s = (int) std::fmod (t, (double) total), i = 0;
+        while (s >= dur[i]) { s -= dur[i]; ++i; }
+        mode = seq[i];
+    }
+
+    switch (mode)
+    {
+        case 1:
+            // 10 s Uhr, 5 s Datum
+            if (std::fmod (t, 15.0) < 10.0) BuildClock (m, st, secondsBar);
+            else                            BuildDate (m, st, secondsBar);
+            break;
+        case 2:  BuildPlasma (m, at); break;
+        case 3:  BuildWaves (m, at); break;
+        case 5:
+            if (strip) BuildScroll (m, *strip, stripCols, t, speed);
+            break;
+        case 6:
+            if (strip2) BuildScroll (m, *strip2, strip2Cols, t, speed);
+            break;
+        default: BuildClock (m, st, secondsBar); break;
     }
 }

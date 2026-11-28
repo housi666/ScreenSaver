@@ -1,4 +1,4 @@
-// ScreenSaver v0.3.2 · Build 7 · 2026-11-26 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Pre-Alpha (Phase 2)
 // Update-Funktion nach Regelwerk (Grundaufbau): neuestes GitHub-Release, Download mit Fortschritt,
 // Prüfsumme SHA-256 gegen die von GitHub gemeldete, Installieren erst danach. Nie automatisch herunterladen.
 #pragma once

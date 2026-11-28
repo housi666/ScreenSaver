@@ -1,4 +1,4 @@
-ScreenSaver v0.3.2 · Build 7 · 2026-11-26 · Phase 2 (Pre-Alpha) – Konzept
+ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Phase 2 (Pre-Alpha) – Konzept
 
 Status: Entwurf zur Besprechung. Nichts davon ist freigegeben. Implementierung erst nach Freigabe durch Housi.
 Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carbon gelesen · [Regelwerk] = aus Rules · [Vorschlag] = neu, zur Entscheidung · [Offen] = ungeklärt
