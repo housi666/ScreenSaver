@@ -1,5 +1,5 @@
 ScreenSaver v0.5.7 · Build 18 · 27.11.2026 · Phase 2 (Pre-Alpha)
-RoadMap · Stand: 27.11.2026 (v0.5.0) · kurz und knapp
+RoadMap · Stand: 29.11.2026 (v0.5.7) · kurz und knapp
 Zeiten = Schweizer Zeit · Umsetzung erst nach Freigabe durch Housi
 
 FAHRPLAN
@@ -50,14 +50,21 @@ Audio-Reaktion, weitere Themes (Carbon ist das erste)
 ERLEDIGT
 --------
 Gross
+27.11.2026  v0.5.7: Installer ändert keine Windows-Einstellungen mehr (Defender-Meldung), öffnet stattdessen den Windows-Dialog
+27.11.2026  v0.5.5: Modus T.2.B (fester Lauftext)
+27.11.2026  v0.5.3: Textfeld der Laufschrift mit Markieren, Kopieren/Einfügen, Rückgängig, Rechtsklick-Menü
 27.11.2026  v0.5.1: Icon und Schriftzug
 27.11.2026  v0.5.0: Laufschrift mit Eingabe und Schriftwahl
 27.11.2026  v0.4.0: Modi Uhr + Datum, Plasma, Wellen, Wechseln
 27.11.2026  Update-Funktion end-to-end getestet (v0.3.2 -> v0.3.3 -> v0.3.4)
 Mittel
+27.11.2026  v0.5.4: wählbares Gerätelogo (in v0.5.5 wieder entfernt, Entscheid Housi)
+27.11.2026  v0.5.2: Laufschrift abgeschnitten behoben (Tinte vermessen, auf 14 von 16 Zeilen skaliert)
 27.11.2026  v0.3.4: hängende Vorschau-Prozesse behoben, Installer beendet laufende Prozesse und erklärt Task-Manager
 26.11.2026  v0.3.2: Name ScreenSaver, Code auf GitHub housi666/ScreenSaver
 Klein
+29.11.2026  Konzept.md und RoadMap.txt auf v0.5.7 nachgeführt
+27.11.2026  v0.5.6: T.2.B-Lauftext mit Leerschlägen, immer in Impact
 23.11.2026  Konzept.md, RoadMap.txt, Changelog.txt angelegt
 26.11.2026  Entscheide F1, F2, F4, F7 eingearbeitet
 26.11.2026  Phase 1 Code geschrieben (Source\main.cpp, build.bat), Build erfolgreich

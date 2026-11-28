@@ -1,14 +1,14 @@
 ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Phase 2 (Pre-Alpha) – Konzept
 
-Status: Entwurf zur Besprechung. Nichts davon ist freigegeben. Implementierung erst nach Freigabe durch Housi.
+Status: Phasen 1 bis 3 freigegeben und gebaut, Phase 2 in Arbeit. Neue Punkte erst nach Freigabe durch Housi.
 Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carbon gelesen · [Regelwerk] = aus Rules · [Vorschlag] = neu, zur Entscheidung · [Offen] = ungeklärt
 
 ## 1. Idee
 - [Housi] Bildschirmschoner für Windows 11 in Form einer LED-Anzeige mit Farbverläufen und weiterem, Vorlage RoutedMidi (23.11.2026).
 - [Housi] Aussehen: Carbon-Gerät mit Glasdisplay.
 - [Housi] Was angezeigt wird, soll über eine Option immer wieder umstellbar sein.
-- [Housi] Projektordner: C:\Users\hansg\Desktop\Claude\Bildschirmschoner (kein Plugin, daher nicht Claude Plugins).
-- [Housi] Name: „ScreenSaver“ (26.11.2026, vorher „Bildschirmschoner LED“). Projektordner bleibt Desktop\Claude\Bildschirmschoner.
+- [Housi] Projektordner: C:\Users\hansg\Desktop\Claude\ScreenSaver (kein Plugin, daher nicht Claude Plugins). Früher hiess der Ordner Bildschirmschoner.
+- [Housi] Name: „ScreenSaver“ (26.11.2026, vorher „Bildschirmschoner LED“). Der Ordner heisst inzwischen ebenfalls ScreenSaver (Stand 29.11.2026).
 - [Housi] Entscheide 26.11.2026 (Abend): Schrift-Lizenz egal, das Programm wird nicht veröffentlicht; LED-Auflösung 16 × 64 passt vorerst; Phase 1 freigegeben.
 - [Housi] Entscheide 26.11.2026: keine feste Akzentfarbe; Monitore wählbar je nach Hardware (zum Testen ein Monitor); Tipps-Fenster entfällt.
 
@@ -53,16 +53,17 @@ Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carb
 - Mehrere Monitore mit unterschiedlicher Auflösung/Skalierung (DPI) sauber testen.
 - Zeichenregeln und Sprache: Deutsch zuerst, Englisch später (Regelwerk).
 
-## 7. Stand (v0.3.1, Build 6)
-- Phase 1 gebaut (Build erfolgreich 26.11.2026): .scr mit /s, /c, /p; Carbon-Gerät mit Glasdisplay; LED-Matrix 16 × 64 mit Glow; Uhr HH:MM mit wanderndem Farbverlauf; Sekundenleiste; fünf Farbverläufe; Tempo; Pixel-Shift; Monitor-Auswahl.
-- Neu in v0.3.0 (Code geschrieben, noch nicht kompiliert und getestet):
-  - Einstellungsfenster nach Regelwerk im Carbon-Stil: glänzende Display-Knöpfe in eigenen Farben (Gruppen: Verlauf Magenta, Tempo Blau, Grösse Indigo, Sekundenleiste Petrol, Verschieben Violett, Monitore Grün, Support Wein, Update Neonpink, Phase Gelb), gemeinsamer Lichtstreifen, Klick-Animation (Rand und Text in Knopffarbe, Text 1 px nach unten, ausgelöst beim Loslassen), bei „weniger Bewegung“ ohne Streifen.
-  - Live-Vorschau: ein Bildschirm im Seitenverhältnis des Hauptmonitors, darin das Gerät in der gewählten Grösse.
-  - Gerätegrösse: 30 bis 100 Prozent, Schritt 5, Standard 80. Pixel-Shift bewegt das Gerät nur im freien Rand.
-  - Support-Fenster („Support & Social Media“), Rechtstexte-Fenster mit zwei Reitern (Fassung 26.11.2026), Changelog-Fenster (Hauptversion, Nebenversion, Version, aufklappbar, Typen neu/besser/fix/intern), Phasen-Abzeichen mit Hinweis.
-  - Update nach Regelwerk: GitHub housi666/ScreenSaver (bestätigt 26.11.2026), Prüfen nur auf Knopfdruck oder einmal beim Öffnen (Standard aus), Download mit Ladebalken und MB-Anzeige, SHA-256 gegen die von GitHub gemeldete Summe, „Installieren“ von Anfang an sichtbar aber gesperrt. Im Schonermodus nie Netzwerk.
-  - Installer (Inno Setup) nach System32 mit gleicher AppId bei allen Versionen, optional „Als Bildschirmschoner einstellen“.
-  - Schrift Inter (Regular, Bold) eingebettet; Housi-Logo oben links am Gerät (v0.3.1): aus der SVG-Datei Housi Logo Schwarz.svg als Resources\Logo.png in Silber #b8bdc6 gerendert (Schwarz wäre auf dem Gehäuse unsichtbar); build.bat bettet es automatisch ein.
-- Abweichungen vom Regelwerk: kein Tipps-Fenster (Platz); Zoom per Mausrad nicht sinnvoll bei Vollbild, stattdessen Gerätegrösse; Rechtstexte ohne „Akzeptieren“ beim Anmelden (es gibt kein Profil); Inter nur in Regular und Bold (wie RoutedMidi); Changelog-Titel ohne Emoji.
-- Noch nicht: Datum, weitere Modi, Installer-Test, Update-Test (es gibt noch kein GitHub-Release).
-- Build: build.bat (Visual Studio mit C++-Werkzeugen, optional Inno Setup), Ergebnis in fertig\.
+## 7. Stand (v0.5.7, Build 18, nachgeführt 29.11.2026)
+- Phase 1 abgeschlossen: .scr mit /s, /c, /p; Carbon-Gerät mit Glasdisplay; LED-Matrix 16 × 64 mit Glow; Pixel-Shift; Monitor-Auswahl; Beenden bei Taste, Klick oder Mausbewegung.
+- Phase 2 (in Arbeit): Einstellungsfenster im Carbon-Stil mit glänzenden Display-Knöpfen, Live-Vorschau und Gerätegrösse (30 bis 100 Prozent).
+  - Knopffarben nach Gruppe: Verlauf Magenta, Tempo Blau, Grösse Indigo, Sekundenleiste Petrol, Verschieben Violett, Monitore Grün, Support Wein, Update Neonpink, Phase Gelb; gemeinsamer Lichtstreifen, Klick-Animation beim Loslassen, bei „weniger Bewegung“ ohne Streifen.
+  - Live-Vorschau: Bildschirm im Seitenverhältnis des Hauptmonitors, Gerätegrösse Schritt 5, Standard 80; Pixel-Shift nur im freien Rand. Housi-Logo oben links (Resources\Logo.png in Silber #b8bdc6).
+  - Modi (v0.4.0): Uhr, Uhr + Datum, Plasma, Wellen, Wechseln.
+  - Laufschrift (v0.5.0 bis v0.5.3): eigener Text (max. 200 Zeichen), Schriften Inter, Over There, Comic Sans MS, Impact; Text wird vermessen und auf 14 von 16 Zeilen skaliert; Textfeld mit Markieren, Kopieren/Einfügen, Rückgängig und Rechtsklick-Menü.
+  - Modus T.2.B (v0.5.5, v0.5.6): fester Lauftext „T  .  2  .  B“, immer in Impact.
+  - Icon „ss“ und Schriftzug „ScreensAVER“ aus Logo und Icon.svg in Silber (v0.5.1).
+- Phase 3 abgeschlossen: Installer (Inno Setup, System32, gleiche AppId), Update nach Regelwerk über GitHub housi666/ScreenSaver (end-to-end getestet 27.11.2026; Prüfen nur auf Knopfdruck oder beim Öffnen, Standard aus; Ladebalken, SHA-256-Prüfung; im Schonermodus nie Netzwerk), Support-Fenster, Changelog-Fenster (Typen neu/besser/fix/intern), Rechtstexte mit zwei Reitern, Phasen-Abzeichen.
+- v0.5.7: Installer ändert keine Windows-Einstellungen mehr (Defender-Meldung „Einstellungsveränderer“); er öffnet am Ende den Windows-Dialog „Bildschirmschonereinstellungen“. Prozesse werden über den Restart Manager statt taskkill beendet.
+- Abweichungen vom Regelwerk: kein Tipps-Fenster (Platz); Zoom per Mausrad nicht sinnvoll bei Vollbild, stattdessen Gerätegrösse; Rechtstexte ohne „Akzeptieren“ beim Anmelden (es gibt kein Profil); Inter nur in Regular und Bold (wie RoutedMidi); Changelog-Titel ohne Emoji; Installer setzt den Bildschirmschoner nicht mehr selbst (seit v0.5.7).
+- Noch offen: Test der Modi aus v0.4.0 und v0.5.x auf Windows; Vorschau im Windows-Dialog /p (F11); Phase 4 (Feinschliff, DPI, mehrere Monitore, Release 1.0.0).
+- Build: build.bat (Visual Studio mit C++-Werkzeugen, optional Inno Setup), Ergebnis in fertig\, Archiv in Versionen\.
