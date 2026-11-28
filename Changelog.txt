@@ -3,6 +3,67 @@ Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
 
+v0.5.7 · Build 18 · 27.11.2026 18:35
+- fix: Windows Defender meldete ScreenSaver-Setup-v0.5.6-Build17.exe als "potenziell unerwünschte App", Kategorie "Einstellungsveränderer" (Warnstufe hoch, Quarantäne). Wahrscheinliche Auslöser: der Installer schrieb SCRNSAVE.EXE / ScreenSaveActive in die Registry (Aufgabe "Als Bildschirmschoner einstellen" und Umstellung vom alten Namen) und beendete Prozesse mit taskkill; dazu kommt, dass die Datei unsigniert und neu ist
+- besser: Installer ändert keine Windows-Einstellungen mehr; am Ende öffnet er stattdessen den Windows-Dialog "Bildschirmschonereinstellungen", dort wählt man ScreenSaver selbst aus
+- intern: taskkill ersetzt durch Inno Setup CloseApplications (Windows Restart Manager, Filter *.scr); Aufgabe "setactive", [Registry] und Umstellung vom alten Namen entfernt
+- Hinweis: ob Defender danach Ruhe gibt, ist nicht garantiert (unsignierte, neue Datei); Falschmeldung bei Microsoft melden: https://www.microsoft.com/wdsi/filesubmission
+
+v0.5.6 · Build 17 · 27.11.2026 12:50
+- besser: Lauftext T.2.B lautet jetzt "T  .  2  .  B" (je zwei Leerschläge, Wunsch Housi) und läuft immer in Impact, unabhängig von der Schrift der eigenen Laufschrift (fehlt Impact, wird Inter verwendet)
+
+v0.5.5 · Build 16 · 27.11.2026 12:45
+- neu: zusätzlicher Modus "T.2.B" unter ANZEIGE: fester Lauftext T.2.B mit Punkten (Wunsch Housi), läuft in der unter "Text & Schrift" gewählten Schrift und mit dem eingestellten Tempo; Wechseln zeigt ihn 15 s lang
+- intern: wählbares Gerätelogo aus v0.5.4 vollständig entfernt (Housi meinte das T.2.B-Logo als Lauftext, nicht als Gerätelogo; das Logo selbst ist auf 16 LED-Zeilen nicht erkennbar, daher Text statt Bild, Entscheid Housi "wir lassen das svg"); Resources\Logo-T2B-1.png und -2.png werden nicht mehr gebraucht
+- besser: ANZEIGE Reihe 2: Laufschrift, T.2.B, Wechseln, Text & Schrift
+
+v0.5.4 · Build 15 · 27.11.2026 12:40
+- neu: Logo oben links am Gerät wählbar (Wunsch Housi): Housi, T.2.B I, T.2.B II; Einstellung [Anzeige] Logo
+- intern: Quelle "FreeSample-Vectorizer-io-T.2.B logo chrome.pdf" enthält kein Vektorlogo, sondern ein Pixelbild (1228 x 930, Chrom auf weiss, zwei Varianten nebeneinander). Hintergrund freigestellt (weisse Flächen über 1500 Pixel = Hintergrund, kleinere = Glanzlichter im Chrom), beide Varianten getrennt, als Resources\Logo-T2B-1.png und Logo-T2B-2.png (280 px hoch, mit Transparenz) eingebettet
+- besser: Bereich OPTIONEN rechts unten neu angeordnet (Logo-Knöpfe, Schliessen etwas tiefer)
+
+v0.5.3 · Build 14 · 27.11.2026 06:50
+- neu: Textfeld der Laufschrift mit den üblichen Funktionen (Wunsch Housi): Markieren mit Maus ziehen, Umschalt+Klick, Doppelklick (Wort), Umschalt+Pfeile/Pos1/Ende, Strg+A; Strg+Pfeile springt wortweise
+- neu: Strg+C / Strg+X / Strg+V (auch Strg+Einfg, Umschalt+Einfg, Umschalt+Entf), Eingabe ersetzt die Markierung, Entf/Rücktaste löschen die Markierung, Strg+Entf/Strg+Rücktaste löschen ein Wort
+- neu: Rückgängig mit Strg+Z (bis 100 Schritte), Rechtsklick-Menü (Rückgängig, Ausschneiden, Kopieren, Einfügen, Löschen, Alles markieren), Textcursor über dem Feld
+- besser: Markierung wird hervorgehoben; eingefügte Zeilenumbrüche und Tabs werden zu Leerzeichen
+
+v0.5.2 · Build 13 · 27.11.2026 06:40
+- fix: Laufschrift mit Over There abgeschnitten (gemeldet von Housi). Ursache: Grösse und Lage wurden aus Versalhöhe und Grundlinie der Schrift berechnet; verspielte Schriften ragen mit Schwüngen und Überhängen weit darüber hinaus
+- besser: Text wird zuerst gross gezeichnet und die tatsächliche Tinte vermessen, dann so skaliert, dass sie 14 von 16 Zeilen füllt (oben und unten je 1 Zeile Abstand); gilt für alle Schriften, auch Überhänge links und rechts bleiben sichtbar
+- Hinweis: Die Schriftgrösse hängt damit vom Text ab (Text mit Unterlängen wie g oder p wird etwas kleiner)
+
+v0.5.1 · Build 12 · 27.11.2026 06:35
+- neu: Icon aus "Logo und Icon.svg" (Teil "ss", Schrift Over There): Silber-Verlauf auf dunkler Carbon-Kachel, Resources\Icon.ico (16 bis 256 px); gilt für die .scr im Explorer, das Einstellungsfenster (Taskleiste) und den Installer
+- neu: Schriftzug "ScreensAVER" aus derselben SVG als Resources\Logo-ScreenSaver.png (Silber-Verlauf, da das Original #1a1a1a auf Carbon unsichtbar wäre) oben links in den Einstellungen statt des Textes SCREENSAVER
+- intern: Font-Name "Over There" bestätigt (aus der SVG), die Laufschrift sucht bereits danach
+
+v0.5.0 · Build 11 · 27.11.2026 06:45
+- neu: Modus Laufschrift; Text frei eingeben (eigenes Eingabefeld im Fenster "Laufschrift": tippen, Rücktaste, Entf, Pfeile, Pos1/Ende, Strg+V, Enter schliesst, max. 200 Zeichen), Live-Vorschau im Fenster (Entscheid Housi F10)
+- neu: Schrift wählbar: Inter (eingebettet, fett), Overthere, Comic Sans MS (fett), Impact; nicht installierte Schriften sind gesperrt und mit "(fehlt)" markiert
+- neu: Text wird 4-fach übersampelt gerastert und auf 16 LED-Zeilen gerechnet (Grossbuchstaben 11 Zeilen hoch, Unterlängen passen), Tempo steuert die Laufgeschwindigkeit
+- besser: Wechseln enthält die Laufschrift (25 s), sofern ein Text vorhanden ist
+- besser: ANZEIGE in zwei Reihen (Uhr, Uhr + Datum, Plasma, Wellen / Laufschrift, Wechseln, Text und Schrift), MONITORE etwas tiefer
+- intern: Einstellungen.ini wird in UTF-16 umgewandelt (bestehende Werte bleiben), Einstellungen neu: [Laufschrift] Text, Schrift; Rechtstexte (Datenschutz) um Modus und Laufschrift ergänzt
+- Hinweis: Font-Name "Overthere" ist eine Annahme (gesucht werden "Overthere", "Over There", "OverThere"); Windows-Build noch nicht getestet
+
+v0.4.0 · Build 10 · 27.11.2026 06:20
+- neu: Anzeige-Modi wählbar (Einstellung "Modus" in Einstellungen.ini): Uhr, Uhr + Datum (10 s Uhr, 5 s Datum TT.MM.), Plasma, Wellen (16 Equalizer-Balken), Wechseln (Uhr 30 s, Plasma 20 s, Uhr + Datum 30 s, Wellen 20 s)
+- besser: LED-Matrix mit stufenloser Helligkeit und eigener Farbposition je LED (Plasma färbt nach Wert, Wellen von unten nach oben)
+- besser: Tempo steuert neben dem Farbverlauf auch die Animationen
+- intern: Muster der Modi im Container geprüft (Textausgabe der Matrix); Windows-Build und Optik noch nicht getestet
+- Test v0.3.4: Update über GitHub läuft durch (laut Housi)
+
+v0.3.4 · Build 9 · 27.11.2026 06:05
+- fix: Vorschau im Windows-Dialog (/p) blieb nach dem Schliessen als Prozess hängen; jeder Öffnen des Dialogs startete einen weiteren (bei Housi 4 Prozesse). Jetzt endet der Prozess mit dem Vorschaufenster
+- fix: Installer beendet vor dem Kopieren alle laufenden ScreenSaver.scr (und alte BildschirmschonerLED.scr) per taskkill; vorher brach das Update mit "DeleteFile schlug fehl; Code 5, Zugriff verweigert" ab
+- neu: Installer zeigt auf "Bereit zur Installation" eine Erläuterung, wie man hängende Prozesse im Task-Manager beendet (Wunsch Housi)
+- Test v0.3.2 -> v0.3.3: Update gefunden, heruntergeladen, Prüfsumme geprüft, Installer gestartet; Ersetzen der Datei scheiterte an den hängenden Vorschau-Prozessen (siehe Fix oben)
+
+v0.3.3 · Build 8 · 26.11.2026 23:52
+- intern: Testversion für die Update-Funktion; wird als Release auf GitHub gelegt und von der installierten v0.3.2 aus gefunden, geladen, geprüft und installiert
+- intern: Code liegt jetzt auf GitHub (housi666/ScreenSaver, GitHub Desktop), Projektordner heisst Desktop\Claude\ScreenSaver
+
 v0.3.2 · Build 7 · 26.11.2026 23:05
 - neu: Name ScreenSaver statt Bildschirmschoner LED (Entscheid Housi). Dateien ScreenSaver.scr, ScreenSaver-Setup-v…exe, installer\ScreenSaver.iss
 - intern: Update-Repo bestätigt: github.com/housi666/ScreenSaver

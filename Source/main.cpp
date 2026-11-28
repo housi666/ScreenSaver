@@ -1,4 +1,4 @@
-// ScreenSaver v0.3.2 · Build 7 · 2026-11-26 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Pre-Alpha (Phase 2)
 // Windows-Bildschirmschoner (.scr): Carbon-Gerät mit Glasdisplay und LED-Matrix 16 x 64.
 // Aufrufe: /s = Bildschirmschoner, /c = Einstellungen, /p <HWND> = Vorschau im Windows-Dialog.
 // Technik: Win32 + Direct2D + DirectWrite + WinHTTP, keine weiteren Abhängigkeiten.
@@ -117,6 +117,10 @@ static LRESULT CALLBACK SaverProc (HWND h, UINT msg, WPARAM wp, LPARAM lp)
             KillTimer (h, 1);
             if (sw)
                 sw->R.release();
+            // Vorschau: Windows zerstört das Fenster zusammen mit dem Dialog, danach muss der Prozess enden
+            // (bis v0.3.3 blieb er hängen und blockierte beim Update die .scr-Datei)
+            if (sw && ! sw->full)
+                PostQuitMessage (0);
             return 0;
 
         case WM_NCDESTROY:

@@ -1,4 +1,4 @@
-// ScreenSaver v0.3.2 · Build 7 · 2026-11-26 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Pre-Alpha (Phase 2)
 // Rechtstexte (Vorlagen, keine Rechtsberatung). Fassung siehe BSL_LEGAL_DATE in Version.h
 #pragma once
 #include "Common.h"
@@ -25,7 +25,7 @@ static const wchar_t* LegalPrivacy()
     return
         L"Datenschutzerklärung\n\n"
         L"1. Was gespeichert wird\n"
-        L"Das Programm speichert nur deine Einstellungen (Farbverlauf, Tempo, Grösse, Monitore und Schalter) lokal auf deinem Rechner in der Datei %APPDATA%\\ScreenSaver\\Einstellungen.ini. Es gibt kein Konto, keine Anmeldung, keine Statistik und keine Werbung.\n\n"
+        L"Das Programm speichert nur deine Einstellungen (Modus, Text und Schrift der Laufschrift, Farbverlauf, Tempo, Grösse, Monitore und Schalter) lokal auf deinem Rechner in der Datei %APPDATA%\\ScreenSaver\\Einstellungen.ini. Es gibt kein Konto, keine Anmeldung, keine Statistik und keine Werbung.\n\n"
         L"2. Update-Prüfung\n"
         L"Nur wenn du \"Update suchen\" drückst oder \"Automatische Updates\" einschaltest (Standard: aus), fragt das Programm bei GitHub (api.github.com) nach der neuesten Version. Dabei sieht GitHub deine IP-Adresse. Es werden keine weiteren Daten von dir gesendet. Heruntergeladen oder installiert wird nie automatisch.\n\n"
         L"3. Support über Social Media\n"

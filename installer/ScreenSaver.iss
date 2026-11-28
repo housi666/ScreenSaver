@@ -39,6 +39,11 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=admin
 WizardStyle=modern
+SetupIconFile=..\Resources\Icon.ico
+; Laufende ScreenSaver-Prozesse (Einstellungen, Vorschau im Windows-Dialog) über den Windows Restart Manager schliessen
+CloseApplications=force
+CloseApplicationsFilter=*.scr
+RestartApplications=no
 Compression=lzma2
 SolidCompression=yes
 
@@ -46,19 +51,15 @@ SolidCompression=yes
 Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
-[Tasks]
-Name: "setactive"; Description: "Als Bildschirmschoner von Windows einstellen"; GroupDescription: "Nach der Installation:"
-
 [Files]
 ; Bildschirmschoner liegen im Windows-Ordner (System32), nur dort listet Windows sie auf
 Source: "..\fertig\{#ScrName}"; DestDir: "{sys}"; Flags: ignoreversion
 
-[Registry]
-Root: HKCU; Subkey: "Control Panel\Desktop"; ValueType: string; ValueName: "SCRNSAVE.EXE"; ValueData: "{sys}\{#ScrName}"; Tasks: setactive
-Root: HKCU; Subkey: "Control Panel\Desktop"; ValueType: string; ValueName: "ScreenSaveActive"; ValueData: "1"; Tasks: setactive
-
 [Run]
-Filename: "{sys}\{#ScrName}"; Parameters: "/c"; Description: "Einstellungen jetzt oeffnen"; Flags: postinstall nowait skipifsilent
+; Der Installer ändert keine Windows-Einstellungen selbst (Defender stufte das als "Einstellungsveränderer" ein).
+; Stattdessen öffnet er den Windows-Dialog, in dem man ScreenSaver selbst auswählt.
+Filename: "{sys}\control.exe"; Parameters: "desk.cpl,,@screensaver"; Description: "Windows-Bildschirmschoner-Einstellungen oeffnen (dort ScreenSaver auswaehlen)"; Flags: postinstall nowait skipifsilent
+Filename: "{sys}\{#ScrName}"; Parameters: "/c"; Description: "ScreenSaver-Einstellungen oeffnen"; Flags: postinstall nowait skipifsilent unchecked
 
 [InstallDelete]
 ; alter Name bis v0.3.1
@@ -70,12 +71,20 @@ Type: files; Name: "{sys}\{#ScrName}"
 ; Einstellungen (%APPDATA%\ScreenSaver) bleiben bei Updates und Deinstallation erhalten.
 
 [Code]
-// War noch der alte Name (BildschirmschonerLED.scr) als Windows-Bildschirmschoner eingestellt, auf den neuen umstellen
-procedure CurStepChanged(CurStep: TSetupStep);
-var v: String;
+// Erläuterung auf der Seite "Bereit zur Installation"
+function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoTypeInfo, MemoComponentsInfo, MemoGroupInfo, MemoTasksInfo: String): String;
 begin
-  if CurStep = ssPostInstall then
-    if RegQueryStringValue(HKCU, 'Control Panel\Desktop', 'SCRNSAVE.EXE', v) then
-      if Pos('BILDSCHIRMSCHONERLED', Uppercase(v)) > 0 then
-        RegWriteStringValue(HKCU, 'Control Panel\Desktop', 'SCRNSAVE.EXE', ExpandConstant('{sys}\{#ScrName}'));
+  Result := MemoTasksInfo;
+  if Result <> '' then Result := Result + NewLine + NewLine;
+  Result := Result +
+    'Hinweis zur Installation:' + NewLine +
+    Space + 'Laufende ScreenSaver-Fenster werden vor dem Kopieren geschlossen.' + NewLine +
+    Space + 'Erscheint trotzdem "Zugriff verweigert" (DeleteFile, Code 5):' + NewLine +
+    Space + '1. Den Windows-Dialog "Bildschirmschonereinstellungen" schliessen.' + NewLine +
+    Space + '2. Task-Manager oeffnen (Strg + Umschalt + Esc).' + NewLine +
+    Space + '3. Unter "Prozesse" alle Eintraege "ScreenSaver.scr" auswaehlen und "Task beenden".' + NewLine +
+    Space + '4. Im Installer "Nochmals versuchen" klicken (nicht "Datei ueberspringen").' + NewLine + NewLine +
+    'Nach der Installation:' + NewLine +
+    Space + 'ScreenSaver im Windows-Dialog "Bildschirmschonereinstellungen" auswaehlen.' + NewLine +
+    Space + 'Der Installer aendert keine Windows-Einstellungen selbst.';
 end;

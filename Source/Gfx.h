@@ -1,4 +1,4 @@
-// ScreenSaver v0.3.2 · Build 7 · 2026-11-26 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Pre-Alpha (Phase 2)
 // Grafik: Direct2D/DirectWrite, Inter aus den Ressourcen, Logo, Gerät mit LED-Matrix
 #pragma once
 #include "Common.h"
@@ -104,12 +104,192 @@ static IDWriteTextFormat* Fmt (float size, DWRITE_FONT_WEIGHT w = DWRITE_FONT_WE
     return f;
 }
 
+// ---------------------------------------------------------------------------------------------
+// Laufschrift: Schriften und Rasterung des Textes auf 16 LED-Zeilen
+// ---------------------------------------------------------------------------------------------
+static const wchar_t* kScrollFontNames[] = { L"Inter", L"Over There", L"Comic Sans MS", L"Impact" };
+static const int kScrollFontCount = 4;
+
+static IDWriteFontCollection* gSysFonts = nullptr;
+
+// Sucht die Schrift: Inter aus den Ressourcen, die anderen aus den installierten Schriften
+static bool ResolveScrollFont (int idx, IDWriteFontCollection*& coll, std::wstring& family)
+{
+    if (! gSysFonts)
+        gDW->GetSystemFontCollection (&gSysFonts, TRUE);
+    if (idx == 0)
+    {
+        if (gFonts) { coll = gFonts; family = L"Inter"; return true; }
+        coll = nullptr; family = L"Segoe UI"; return true;
+    }
+    std::vector<const wchar_t*> names;
+    if (idx == 1) names = { L"Over There", L"Overthere", L"OverThere" };
+    else if (idx == 2) names = { L"Comic Sans MS" };
+    else names = { L"Impact" };
+    for (const wchar_t* n : names)
+    {
+        UINT32 i = 0;
+        BOOL ex = FALSE;
+        if (gSysFonts && SUCCEEDED (gSysFonts->FindFamilyName (n, &i, &ex)) && ex)
+        {
+            coll = nullptr;          // nullptr = Systemschriften
+            family = n;
+            return true;
+        }
+    }
+    return false;
+}
+
+static bool ScrollFontAvailable (int idx)
+{
+    IDWriteFontCollection* c = nullptr;
+    std::wstring f;
+    return ResolveScrollFont (idx, c, f);
+}
+
+struct TextStrip
+{
+    std::wstring text;
+    int font = -1;
+    int cols = 0;
+    std::vector<float> lv;           // Zeile * cols + Spalte, 0..1
+};
+static TextStrip gStrip, gStrip2;   // eigener Lauftext, fester Lauftext T.2.B
+
+// Text mit DirectWrite in ein Graustufen-Bild zeichnen (nur Alpha), Ursprung = linke obere Ecke des Textfelds
+static bool RenderTextAlpha (const std::wstring& text, IDWriteFontCollection* coll, const std::wstring& fam, DWRITE_FONT_WEIGHT w,
+                             float size, int wpx, int hpx, float ox, float oy, std::vector<uint8_t>& out, float* layoutWidth = nullptr)
+{
+    bool ok = false;
+    IDWriteTextFormat* tf = nullptr;
+    IDWriteTextLayout* tl = nullptr;
+    IWICBitmap* bmp = nullptr;
+    ID2D1RenderTarget* rt = nullptr;
+    ID2D1SolidColorBrush* br = nullptr;
+    IWICBitmapLock* lk = nullptr;
+
+    if (SUCCEEDED (gDW->CreateTextFormat (fam.c_str(), coll, w, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size, L"de-ch", &tf)))
+    {
+        tf->SetWordWrapping (DWRITE_WORD_WRAPPING_NO_WRAP);
+        if (SUCCEEDED (gDW->CreateTextLayout (text.c_str(), (UINT32) text.size(), tf, 1000000.f, size * 3.f, &tl)))
+        {
+            DWRITE_TEXT_METRICS tm {};
+            tl->GetMetrics (&tm);
+            if (layoutWidth)
+                *layoutWidth = tm.widthIncludingTrailingWhitespace;
+            if (wpx > 0 && hpx > 0
+                && SUCCEEDED (gWIC->CreateBitmap ((UINT) wpx, (UINT) hpx, GUID_WICPixelFormat32bppPBGRA, WICBitmapCacheOnDemand, &bmp))
+                && SUCCEEDED (gD2D->CreateWicBitmapRenderTarget (bmp,
+                       D2D1::RenderTargetProperties (D2D1_RENDER_TARGET_TYPE_DEFAULT,
+                                                     D2D1::PixelFormat (DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED), 96.f, 96.f),
+                       &rt))
+                && SUCCEEDED (rt->CreateSolidColorBrush (D2D1::ColorF (1.f, 1.f, 1.f, 1.f), &br)))
+            {
+                rt->BeginDraw();
+                rt->Clear (D2D1::ColorF (0.f, 0.f, 0.f, 0.f));
+                rt->SetTextAntialiasMode (D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
+                rt->DrawTextLayout (D2D1::Point2F (ox, oy), tl, br);
+                rt->EndDraw();
+
+                WICRect rc { 0, 0, wpx, hpx };
+                UINT stride = 0, bytes = 0;
+                BYTE* data = nullptr;
+                if (SUCCEEDED (bmp->Lock (&rc, WICBitmapLockRead, &lk)) && SUCCEEDED (lk->GetStride (&stride))
+                    && SUCCEEDED (lk->GetDataPointer (&bytes, &data)) && data)
+                {
+                    out.assign ((size_t) wpx * (size_t) hpx, 0);
+                    for (int y = 0; y < hpx; ++y)
+                        for (int x = 0; x < wpx; ++x)
+                            out[(size_t) y * (size_t) wpx + (size_t) x] = data[(size_t) y * stride + (size_t) x * 4 + 3];
+                    ok = true;
+                }
+            }
+        }
+    }
+    SafeRelease (lk);
+    SafeRelease (br);
+    SafeRelease (rt);
+    SafeRelease (bmp);
+    SafeRelease (tl);
+    SafeRelease (tf);
+    return ok;
+}
+
+// Laufschrift rastern: zuerst gross zeichnen und die tatsächliche Tinte vermessen (auch Schwünge und Überhänge
+// verspielter Schriften wie Over There), dann so skalieren, dass die Tinte genau 14 von 16 LED-Zeilen füllt.
+// 4-fach übersampelt, Ergebnis wird zwischengespeichert.
+static const TextStrip& GetTextStrip (const std::wstring& text, int font, TextStrip& gStrip = ::gStrip)
+{
+    if (gStrip.font == font && gStrip.text == text)
+        return gStrip;
+    gStrip = TextStrip();
+    gStrip.text = text;
+    gStrip.font = font;
+    if (text.empty() || ! gWIC || ! gD2D)
+        return gStrip;
+
+    IDWriteFontCollection* coll = nullptr;
+    std::wstring fam;
+    if (! ResolveScrollFont (font, coll, fam))
+        ResolveScrollFont (0, coll, fam);
+    const DWRITE_FONT_WEIGHT w = (font == 0 || font == 2) ? DWRITE_FONT_WEIGHT_BOLD : DWRITE_FONT_WEIGHT_REGULAR;
+
+    // 1. Messen: grosszügiger Rand ringsum, damit nichts abgeschnitten wird
+    const float s0 = 100.f;
+    float lw = 0.f;
+    std::vector<uint8_t> a;
+    RenderTextAlpha (text, coll, fam, w, s0, 0, 0, 0.f, 0.f, a, &lw);           // nur Breite
+    const int pad = (int) s0;
+    const int w1 = (int) std::ceil (lw) + pad * 2, h1 = (int) (s0 * 3.f);
+    if (lw <= 0.f || ! RenderTextAlpha (text, coll, fam, w, s0, w1, h1, (float) pad, s0 * 0.5f, a))
+        return gStrip;
+    int minX = w1, maxX = -1, minY = h1, maxY = -1;
+    for (int y = 0; y < h1; ++y)
+        for (int x = 0; x < w1; ++x)
+            if (a[(size_t) y * (size_t) w1 + (size_t) x] > 40)
+            {
+                minX = std::min (minX, x); maxX = std::max (maxX, x);
+                minY = std::min (minY, y); maxY = std::max (maxY, y);
+            }
+    if (maxX < 0)
+        return gStrip;                                  // nur Leerzeichen
+
+    // 2. Endgültig zeichnen: Tinte 14 Zeilen hoch, oben 1 Zeile Abstand, links 1 Spalte Abstand
+    const int SS = 4;
+    const float k = (14.f * (float) SS) / (float) (maxY - minY + 1);
+    const float size = s0 * k;
+    const float ox = (float) SS - ((float) minX - (float) pad) * k;
+    const float oy = (float) SS - ((float) minY - s0 * 0.5f) * k;
+    // Breite: sichtbare Tinte plus Rand; nachfolgende Leerzeichen bleiben als Abstand erhalten
+    const float inkW = (float) (maxX - minX + 1) * k;
+    const float trailing = std::max (0.f, ((float) pad + lw - (float) maxX) * k);
+    const int cols = std::max (1, (int) std::ceil ((inkW + std::max (trailing, 0.f) + (float) SS * 2.f) / (float) SS));
+    const int wpx = cols * SS, hpx = kRows * SS;
+    if (! RenderTextAlpha (text, coll, fam, w, size, wpx, hpx, ox, oy, a))
+        return gStrip;
+
+    gStrip.cols = cols;
+    gStrip.lv.assign ((size_t) (kRows * cols), 0.f);
+    for (int r = 0; r < kRows; ++r)
+        for (int c = 0; c < cols; ++c)
+        {
+            unsigned sum = 0;
+            for (int y = 0; y < SS; ++y)
+                for (int x = 0; x < SS; ++x)
+                    sum += a[(size_t) (r * SS + y) * (size_t) wpx + (size_t) (c * SS + x)];
+            const float v = (float) sum / (255.f * (float) (SS * SS));
+            gStrip.lv[(size_t) (r * cols + c)] = std::clamp ((v - 0.12f) / 0.5f, 0.f, 1.f);
+        }
+    return gStrip;
+}
+
 static void ReleaseGraphics()
 {
     for (auto& e : gFmts)
         SafeRelease (e.f);
     gFmts.clear();
     SafeRelease (gFonts);
+    SafeRelease (gSysFonts);
     SafeRelease (gWIC);
     SafeRelease (gDW);
     SafeRelease (gD2D);
@@ -119,7 +299,8 @@ struct Renderer
 {
     ID2D1HwndRenderTarget* rt   = nullptr;
     ID2D1SolidColorBrush*  br   = nullptr;
-    ID2D1Bitmap*           logo = nullptr;
+    ID2D1Bitmap*           logo = nullptr;      // Housi-Logo (Gerät)
+    ID2D1Bitmap*           appLogo = nullptr;   // ScreenSaver-Schriftzug (Einstellungen)
 
     bool ensure (HWND h)
     {
@@ -137,13 +318,20 @@ struct Renderer
         return br != nullptr;
     }
 
-    // Logo (PNG) aus den Ressourcen; fehlt es, wird ein Textlogo gezeichnet
+    // Logos (PNG) aus den Ressourcen; fehlt eines, wird Text gezeichnet
     void createLogo()
+    {
+        logo = LoadPng (ResLogo);
+        appLogo = LoadPng (ResAppLogo);
+    }
+
+    ID2D1Bitmap* LoadPng (int id)
     {
         const void* p = nullptr;
         DWORD n = 0;
-        if (! gWIC || ! GetRes (ResLogo, p, n))
-            return;
+        ID2D1Bitmap* bmp = nullptr;
+        if (! gWIC || ! GetRes (id, p, n))
+            return nullptr;
         IWICStream* st = nullptr;
         IWICBitmapDecoder* dec = nullptr;
         IWICBitmapFrameDecode* fr = nullptr;
@@ -153,14 +341,15 @@ struct Renderer
             && SUCCEEDED (dec->GetFrame (0, &fr))
             && SUCCEEDED (gWIC->CreateFormatConverter (&cv))
             && SUCCEEDED (cv->Initialize (fr, GUID_WICPixelFormat32bppPBGRA, WICBitmapDitherTypeNone, nullptr, 0.0, WICBitmapPaletteTypeMedianCut)))
-            rt->CreateBitmapFromWicBitmap (cv, nullptr, &logo);
+            rt->CreateBitmapFromWicBitmap (cv, nullptr, &bmp);
         SafeRelease (cv);
         SafeRelease (fr);
         SafeRelease (dec);
         SafeRelease (st);
+        return bmp;
     }
 
-    void release() { SafeRelease (logo); SafeRelease (br); SafeRelease (rt); }
+    void release() { SafeRelease (appLogo); SafeRelease (logo); SafeRelease (br); SafeRelease (rt); }
 };
 
 static ID2D1LinearGradientBrush* GradV (ID2D1RenderTarget* rt, float y0, float y1, unsigned c0, float a0, unsigned c1, float a1)
@@ -221,12 +410,13 @@ static void DrawDevice (Renderer& R, const Settings& S, double t, float x0, floa
     rt->DrawRoundedRectangle (body, br, 2.f);
 
     // Logo oben links (Housi, Silber wie der Gehäusedruck), ohne Bild als Text
-    if (R.logo)
+    ID2D1Bitmap* lg = R.logo;
+    if (lg)
     {
-        const D2D1_SIZE_F ls = R.logo->GetSize();
+        const D2D1_SIZE_F ls = lg->GetSize();
         const float h = 66.f;
         const float w = std::min (h * ls.width / std::max (1.f, ls.height), 300.f);
-        rt->DrawBitmap (R.logo, D2D1::RectF (52, 10, 52 + w, 10 + h), 1.f, D2D1_BITMAP_INTERPOLATION_MODE_LINEAR);
+        rt->DrawBitmap (lg, D2D1::RectF (52, 10, 52 + w, 10 + h), 1.f, D2D1_BITMAP_INTERPOLATION_MODE_LINEAR);
     }
     else
     {
@@ -256,9 +446,10 @@ static void DrawDevice (Renderer& R, const Settings& S, double t, float x0, floa
 
     // LED-Matrix
     LedMatrix m;
-    SYSTEMTIME st {};
-    GetLocalTime (&st);
-    BuildClock (m, st, S.secondsBar);
+    const TextStrip* ts  = (S.mode == 4 || S.mode == 5) ? &GetTextStrip (S.scrollText, S.scrollFont) : nullptr;
+    const TextStrip* ts2 = (S.mode == 4 || S.mode == 6) ? &GetTextStrip (kT2BText, kT2BFont, gStrip2) : nullptr;
+    BuildContent (m, S.mode, t, S.speed, S.secondsBar, ts ? &ts->lv : nullptr, ts ? ts->cols : 0,
+                  ts2 ? &ts2->lv : nullptr, ts2 ? ts2->cols : 0);
 
     const float padX = 28.f, padY = 28.f;
     const float gx = glassR.left + padX, gy = glassR.top + padY;
@@ -273,25 +464,27 @@ static void DrawDevice (Renderer& R, const Settings& S, double t, float x0, floa
         {
             const float cx = gx + ((float) c + 0.5f) * pitchX;
             const float cy = gy + ((float) r + 0.5f) * pitchY;
-            const Col col = PaletteColour (S.palette, (float) c / (float) kCols * 0.8f + (float) r / (float) kRows * 0.1f - tf);
+            const float gpos = (float) c / (float) kCols * 0.8f + (float) r / (float) kRows * 0.1f - tf;
+            const Col col = PaletteColour (S.palette, m.customPos ? m.pos[r][c] - tf : gpos);
+            const float k = m.lv[r][c];
+            const Col off = Lerp (FromHex (0x15171b), col, 0.07f);   // ausgeschaltete LED mit einem Hauch des Verlaufs
 
-            if (m.on[r][c])
+            if (k > 0.02f)
             {
-                // Schein, Kern, Glanzpunkt
-                br->SetColor (D2D1::ColorF (col.r, col.g, col.b, 0.10f));
+                // Schein, Kern, Glanzpunkt (Stärke folgt der Helligkeit)
+                br->SetColor (D2D1::ColorF (col.r, col.g, col.b, 0.10f * k));
                 rt->FillEllipse (D2D1::Ellipse (D2D1::Point2F (cx, cy), rad * 2.1f, rad * 2.1f), br);
-                br->SetColor (D2D1::ColorF (col.r, col.g, col.b, 0.22f));
+                br->SetColor (D2D1::ColorF (col.r, col.g, col.b, 0.22f * k));
                 rt->FillEllipse (D2D1::Ellipse (D2D1::Point2F (cx, cy), rad * 1.45f, rad * 1.45f), br);
-                br->SetColor (D2D1::ColorF (col.r, col.g, col.b, 1.f));
+                const Col core = Lerp (off, col, k);
+                br->SetColor (D2D1::ColorF (core.r, core.g, core.b, 1.f));
                 rt->FillEllipse (D2D1::Ellipse (D2D1::Point2F (cx, cy), rad, rad), br);
-                br->SetColor (D2D1::ColorF (1.f, 1.f, 1.f, 0.30f));
+                br->SetColor (D2D1::ColorF (1.f, 1.f, 1.f, 0.30f * k));
                 rt->FillEllipse (D2D1::Ellipse (D2D1::Point2F (cx - rad * 0.30f, cy - rad * 0.32f), rad * 0.38f, rad * 0.30f), br);
             }
             else
             {
-                // ausgeschaltete LED, mit einem Hauch des Verlaufs dahinter
-                const Col mix = Lerp (FromHex (0x15171b), col, 0.07f);
-                br->SetColor (D2D1::ColorF (mix.r, mix.g, mix.b, 1.f));
+                br->SetColor (D2D1::ColorF (off.r, off.g, off.b, 1.f));
                 rt->FillEllipse (D2D1::Ellipse (D2D1::Point2F (cx, cy), rad, rad), br);
             }
         }

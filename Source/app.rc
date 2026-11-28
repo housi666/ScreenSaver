@@ -1,4 +1,7 @@
-// ScreenSaver v0.3.2 · Build 7 · 2026-11-26 · Ressourcen: Schrift Inter (OFL), Logo (optional)
+// ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Ressourcen: Icon, Schrift Inter (OFL), Logos
+// Programm-Icon "ss" (erstes Icon = Icon der .scr im Explorer)
+1 ICON "..\\Resources\\Icon.ico"
+104 RCDATA "..\\Resources\\Logo-ScreenSaver.png"
 101 RCDATA "..\\Resources\\Fonts\\Inter-Regular.ttf"
 102 RCDATA "..\\Resources\\Fonts\\Inter-Bold.ttf"
 #ifdef HAS_LOGO

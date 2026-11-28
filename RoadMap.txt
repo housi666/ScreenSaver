@@ -1,19 +1,19 @@
-ScreenSaver v0.3.2 · Build 7 · 26.11.2026 · Phase 2 (Pre-Alpha)
-RoadMap · Stand: 26.11.2026 (v0.3.0) · kurz und knapp
+ScreenSaver v0.5.7 · Build 18 · 27.11.2026 · Phase 2 (Pre-Alpha)
+RoadMap · Stand: 27.11.2026 (v0.5.0) · kurz und knapp
 Zeiten = Schweizer Zeit · Umsetzung erst nach Freigabe durch Housi
 
 FAHRPLAN
 --------
 [x] Phase 0  Konzept und Projektgerüst (abgeschlossen, Phase 1 freigegeben 26.11.2026)
 [x] Phase 1  .scr-Grundgerüst: /s, /c, /p, Beenden, Monitor-Auswahl, Carbon-Gerät mit Glasdisplay, Uhr mit Farbverlauf (Build erfolgreich 26.11.2026, Test auf dem Rechner steht aus)
-[ ] Phase 2  (in Arbeit, Code geschrieben, noch nicht kompiliert) Einstellungsfenster Carbon mit Live-Vorschau, Gerätegrösse; weitere Modi (Laufschrift, Plasma, Wellen/Equalizer), Datum, Modi abwechseln
-[ ] Phase 3  (in Arbeit, Code geschrieben, noch nicht kompiliert) Installer, Update-Funktion nach Regelwerk, Support, Changelog, Rechtstexte
+[ ] Phase 2  (in Arbeit) Einstellungsfenster Carbon mit Live-Vorschau und Gerätegrösse (läuft); Modi Uhr + Datum, Plasma, Wellen, Wechseln (v0.4.0), Laufschrift mit eigenem Text und Schriftwahl (v0.5.0); beides noch nicht auf Windows getestet
+[x] Phase 3  Installer, Update-Funktion nach Regelwerk (Testupdate über GitHub erfolgreich 27.11.2026), Support, Changelog, Rechtstexte
 [ ] Phase 4  Feinschliff, Pixel-Shift, Tests (DPI, mehrere Monitore), Release 1.0.0
 
 EIGENE EINTRÄGE
 ---------------
 WICHTIG
-[ ] Build und Test auf Housis Rechner (build.bat, dann Rechtsklick Test/Konfigurieren)
+[x] Build und Test auf Housis Rechner
 [ ]
 MITTEL
 [ ]
@@ -27,9 +27,13 @@ ZUKUNFT
 
 OFFEN
 -----
-F6  Installation nach System32 auf Windows 11 prüfen (Adminrechte)
+F11 Vorschau im Windows-Dialog (/p) zeigt das Gerät korrekt? (nach v0.3.4 prüfen)
 
-ENTSCHIEDEN (26.11.2026)
+ENTSCHIEDEN (26./27.11.2026)
+F12 Schrift heisst "Over There" (aus Logo und Icon.svg, 27.11.2026)
+F13 Icon "ss" und Schriftzug aus Logo und Icon.svg, in Silber (27.11.2026)
+F10 Laufschrift: Text selbst eingeben, Schriften Inter, Overthere, Comic Sans MS, Impact (27.11.2026)
+F6  Installation nach System32 funktioniert (Installer getestet 26.11.2026)
 F8  Update-Repo: housi666/ScreenSaver (bestätigt 26.11.2026, nach Regelwerk Konto housi666 und Repo je Produkt; im Programm in Version.h unter BSL_REPO)
 F9  Gerätegrösse einstellbar (30 bis 100 Prozent)
 F3  Schrift-Lizenz egal, wird nicht veröffentlicht
@@ -46,7 +50,13 @@ Audio-Reaktion, weitere Themes (Carbon ist das erste)
 ERLEDIGT
 --------
 Gross
+27.11.2026  v0.5.1: Icon und Schriftzug
+27.11.2026  v0.5.0: Laufschrift mit Eingabe und Schriftwahl
+27.11.2026  v0.4.0: Modi Uhr + Datum, Plasma, Wellen, Wechseln
+27.11.2026  Update-Funktion end-to-end getestet (v0.3.2 -> v0.3.3 -> v0.3.4)
 Mittel
+27.11.2026  v0.3.4: hängende Vorschau-Prozesse behoben, Installer beendet laufende Prozesse und erklärt Task-Manager
+26.11.2026  v0.3.2: Name ScreenSaver, Code auf GitHub housi666/ScreenSaver
 Klein
 23.11.2026  Konzept.md, RoadMap.txt, Changelog.txt angelegt
 26.11.2026  Entscheide F1, F2, F4, F7 eingearbeitet
