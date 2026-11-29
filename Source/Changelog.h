@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.8 · Build 19 · 2026-11-29 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.9 · Build 20 · 2026-11-29 · Pre-Alpha (Phase 2)
 // Changelog im Programm (Regelwerk: eine Liste im Programm, neueste Version zuerst; Typen neu, besser, fix, intern)
 #pragma once
 #include "Common.h"
@@ -10,6 +10,8 @@ static const std::vector<ClVersion>& AppChangelog()
 {
     static const std::vector<ClVersion> v =
     {
+        { L"0.5.9", L"2026-11-29", {
+            { L"besser", L"Icon und Schriftzug bunt im Regenbogen-Verlauf wie StageMate und Lyricster (statt Silber)" } } },
         { L"0.5.8", L"2026-11-29", {
             { L"neu",    L"Neues Icon „SS“ und neuer ScreenSaver-Schriftzug in der Logo-Schrift Hypik (ersetzt Over There)" },
             { L"besser", L"Rechtstexte mit Abschnitt „Schriften“ (Quellenhinweis Hypik)" } } },
