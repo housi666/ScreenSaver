@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.8 · Build 19 · 2026-11-29 · Pre-Alpha (Phase 2)
 // Rechtstexte (Vorlagen, keine Rechtsberatung). Fassung siehe BSL_LEGAL_DATE in Version.h
 #pragma once
 #include "Common.h"
@@ -17,6 +17,9 @@ static const wchar_t* LegalTerms()
         L"Der Installer legt die Datei ScreenSaver.scr im Windows-Ordner ab. Die Deinstallation entfernt sie wieder.\n\n"
         L"5. Support\n"
         L"Fragen und Probleme über Instagram oder TikTok (housi_666). Ein Anspruch auf Support besteht nicht.\n\n"
+        L"6. Schriften\n"
+        L"Logo-Schrift: Hypik von Matt Cole Wilson, https://mattcolewilson.com/resources\n"
+        L"Oberfläche: Inter (SIL Open Font License).\n\n"
         L"Hinweis: Dieser Text ist eine Vorlage und keine Rechtsberatung.";
 }
 

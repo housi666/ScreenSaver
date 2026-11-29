@@ -1,5 +1,5 @@
-ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Phase 2 (Pre-Alpha)
-RoadMap · Stand: 29.11.2026 (v0.5.7) · kurz und knapp
+ScreenSaver v0.5.8 · Build 19 · 2026-11-29 · Phase 2 (Pre-Alpha)
+RoadMap · Stand: 29.11.2026 (v0.5.8) · kurz und knapp
 Zeiten = Schweizer Zeit · Umsetzung erst nach Freigabe durch Housi
 
 FAHRPLAN
@@ -31,7 +31,7 @@ F11 Vorschau im Windows-Dialog (/p) zeigt das Gerät korrekt? (nach v0.3.4 prüf
 
 ENTSCHIEDEN (26./27.11.2026)
 F12 Schrift heisst "Over There" (aus Logo und Icon.svg, 27.11.2026)
-F13 Icon "ss" und Schriftzug aus Logo und Icon.svg, in Silber (27.11.2026)
+F13 Icon "ss" und Schriftzug aus Logo und Icon.svg, in Silber (27.11.2026); seit v0.5.8 in Hypik aus Icons\ScreenSaver.svg (Regelwerk P58, 29.11.2026)
 F10 Laufschrift: Text selbst eingeben, Schriften Inter, Overthere, Comic Sans MS, Impact (27.11.2026)
 F6  Installation nach System32 funktioniert (Installer getestet 26.11.2026)
 F8  Update-Repo: housi666/ScreenSaver (bestätigt 26.11.2026, nach Regelwerk Konto housi666 und Repo je Produkt; im Programm in Version.h unter BSL_REPO)
@@ -58,6 +58,7 @@ Gross
 27.11.2026  v0.4.0: Modi Uhr + Datum, Plasma, Wellen, Wechseln
 27.11.2026  Update-Funktion end-to-end getestet (v0.3.2 -> v0.3.3 -> v0.3.4)
 Mittel
+29.11.2026  v0.5.8: Icon und Schriftzug in Hypik (P58), Quellenhinweis Hypik in Rechtstexten und README (P59)
 27.11.2026  v0.5.4: wählbares Gerätelogo (in v0.5.5 wieder entfernt, Entscheid Housi)
 27.11.2026  v0.5.2: Laufschrift abgeschnitten behoben (Tinte vermessen, auf 14 von 16 Zeilen skaliert)
 27.11.2026  v0.3.4: hängende Vorschau-Prozesse behoben, Installer beendet laufende Prozesse und erklärt Task-Manager

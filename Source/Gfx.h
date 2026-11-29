@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.8 · Build 19 · 2026-11-29 · Pre-Alpha (Phase 2)
 // Grafik: Direct2D/DirectWrite, Inter aus den Ressourcen, Logo, Gerät mit LED-Matrix
 #pragma once
 #include "Common.h"

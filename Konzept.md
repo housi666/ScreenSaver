@@ -1,4 +1,4 @@
-ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Phase 2 (Pre-Alpha) – Konzept
+ScreenSaver v0.5.8 · Build 19 · 2026-11-29 · Phase 2 (Pre-Alpha) – Konzept
 
 Status: Phasen 1 bis 3 freigegeben und gebaut, Phase 2 in Arbeit. Neue Punkte erst nach Freigabe durch Housi.
 Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carbon gelesen · [Regelwerk] = aus Rules · [Vorschlag] = neu, zur Entscheidung · [Offen] = ungeklärt
@@ -53,7 +53,7 @@ Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carb
 - Mehrere Monitore mit unterschiedlicher Auflösung/Skalierung (DPI) sauber testen.
 - Zeichenregeln und Sprache: Deutsch zuerst, Englisch später (Regelwerk).
 
-## 7. Stand (v0.5.7, Build 18, nachgeführt 29.11.2026)
+## 7. Stand (v0.5.8, Build 19, nachgeführt 29.11.2026)
 - Phase 1 abgeschlossen: .scr mit /s, /c, /p; Carbon-Gerät mit Glasdisplay; LED-Matrix 16 × 64 mit Glow; Pixel-Shift; Monitor-Auswahl; Beenden bei Taste, Klick oder Mausbewegung.
 - Phase 2 (in Arbeit): Einstellungsfenster im Carbon-Stil mit glänzenden Display-Knöpfen, Live-Vorschau und Gerätegrösse (30 bis 100 Prozent).
   - Knopffarben nach Gruppe: Verlauf Magenta, Tempo Blau, Grösse Indigo, Sekundenleiste Petrol, Verschieben Violett, Monitore Grün, Support Wein, Update Neonpink, Phase Gelb; gemeinsamer Lichtstreifen, Klick-Animation beim Loslassen, bei „weniger Bewegung“ ohne Streifen.
@@ -61,7 +61,7 @@ Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carb
   - Modi (v0.4.0): Uhr, Uhr + Datum, Plasma, Wellen, Wechseln.
   - Laufschrift (v0.5.0 bis v0.5.3): eigener Text (max. 200 Zeichen), Schriften Inter, Over There, Comic Sans MS, Impact; Text wird vermessen und auf 14 von 16 Zeilen skaliert; Textfeld mit Markieren, Kopieren/Einfügen, Rückgängig und Rechtsklick-Menü.
   - Modus T.2.B (v0.5.5, v0.5.6): fester Lauftext „T  .  2  .  B“, immer in Impact.
-  - Icon „ss“ und Schriftzug „ScreensAVER“ aus Logo und Icon.svg in Silber (v0.5.1).
+  - Icon „SS“ und Schriftzug „SCREENSAVER“ in Silber, seit v0.5.8 in der Logo-Schrift Hypik (Regelwerk P58, Quellenhinweis P59 in Rechtstexten und README.md); vorher Over There (v0.5.1).
 - Phase 3 abgeschlossen: Installer (Inno Setup, System32, gleiche AppId), Update nach Regelwerk über GitHub housi666/ScreenSaver (end-to-end getestet 27.11.2026; Prüfen nur auf Knopfdruck oder beim Öffnen, Standard aus; Ladebalken, SHA-256-Prüfung; im Schonermodus nie Netzwerk), Support-Fenster, Changelog-Fenster (Typen neu/besser/fix/intern), Rechtstexte mit zwei Reitern, Phasen-Abzeichen.
 - v0.5.7: Installer ändert keine Windows-Einstellungen mehr (Defender-Meldung „Einstellungsveränderer“); er öffnet am Ende den Windows-Dialog „Bildschirmschonereinstellungen“. Prozesse werden über den Restart Manager statt taskkill beendet.
 - Abweichungen vom Regelwerk: kein Tipps-Fenster (Platz); Zoom per Mausrad nicht sinnvoll bei Vollbild, stattdessen Gerätegrösse; Rechtstexte ohne „Akzeptieren“ beim Anmelden (es gibt kein Profil); Inter nur in Regular und Bold (wie RoutedMidi); Changelog-Titel ohne Emoji; Installer setzt den Bildschirmschoner nicht mehr selbst (seit v0.5.7).

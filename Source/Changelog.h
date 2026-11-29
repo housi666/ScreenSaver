@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.8 · Build 19 · 2026-11-29 · Pre-Alpha (Phase 2)
 // Changelog im Programm (Regelwerk: eine Liste im Programm, neueste Version zuerst; Typen neu, besser, fix, intern)
 #pragma once
 #include "Common.h"
@@ -10,6 +10,9 @@ static const std::vector<ClVersion>& AppChangelog()
 {
     static const std::vector<ClVersion> v =
     {
+        { L"0.5.8", L"2026-11-29", {
+            { L"neu",    L"Neues Icon „SS“ und neuer ScreenSaver-Schriftzug in der Logo-Schrift Hypik (ersetzt Over There)" },
+            { L"besser", L"Rechtstexte mit Abschnitt „Schriften“ (Quellenhinweis Hypik)" } } },
         { L"0.5.7", L"2026-11-27", {
             { L"fix",    L"Windows Defender stufte den Installer als \u201eEinstellungsveränderer\u201c ein: der Installer ändert keine Windows-Einstellungen mehr selbst, sondern öffnet den Bildschirmschoner-Dialog" },
             { L"intern", L"Laufende Prozesse werden über den Windows Restart Manager geschlossen statt mit taskkill" } } },

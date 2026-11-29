@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.8 · Build 19 · 2026-11-29 · Pre-Alpha (Phase 2)
 // Einstellungsfenster im Carbon-Stil nach Regelwerk (Direct2D, eigene Bedienelemente):
 // glänzende Display-Knöpfe in eigenen Farben mit Klick-Animation, Support, Rechtstexte, Changelog,
 // Phasen-Abzeichen, Update. Kein Tipps-Fenster (Abweichung, siehe Konzept.md).
@@ -279,16 +279,18 @@ static void DrawBackground (UiApp& A, double t, const D2D1::Matrix3x2F& base)
     }
 
     // Kopfzeile: Produktname, Version, Made by / Coded with, Phasen-Abzeichen, Update, Support
+    float phaseX = 344.f;      // Phasen-Abzeichen rückt nach rechts, wenn der Schriftzug breiter ist
     if (A.R.appLogo)
     {
         const D2D1_SIZE_F ls = A.R.appLogo->GetSize();
-        const float h = 26.f, w = ls.height > 0 ? h * ls.width / ls.height : 0.f;
+        const float h = 26.f, w = std::min (ls.height > 0 ? h * ls.width / ls.height : 0.f, 520.f);
         rt->DrawBitmap (A.R.appLogo, D2D1::RectF (28, 12, 28 + w, 12 + h), 1.f, D2D1_BITMAP_INTERPOLATION_MODE_LINEAR);
+        phaseX = std::max (phaseX, 28.f + w + 16.f);
     }
     else
         Txt (A.R, L"SCREENSAVER", Fmt (20.f, DWRITE_FONT_WEIGHT_BOLD), D2D1::RectF (28, 12, 420, 40), 0xeef1f6);
     Txt (A.R, L"v" BSL_VERSION L" · Build " BSL_BUILD L" · Made by Housi · Coded with Claude", Fmt (12.f), D2D1::RectF (28, 42, 620, 62), 0x6b6e7c);
-    AddBtn (A, LB, MakeBtn (344, 14, 96, 26, L"" BSL_PHASE, 0xffd23a, B_Phase), live);
+    AddBtn (A, LB, MakeBtn (phaseX, 14, 96, 26, L"" BSL_PHASE, 0xffd23a, B_Phase), live);
     AddBtn (A, LB, MakeBtn (680, 14, 108, 34, L"Update", 0xff2d78, B_Update), live);
     AddBtn (A, LB, MakeBtn (796, 14, 116, 34, L"Support", 0x8a1538, B_Support), live);
     A.R.br->SetColor (D2D1::ColorF (0x3b3e45u));

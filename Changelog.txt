@@ -1,7 +1,14 @@
-ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Changelog (vorher Bildschirmschoner LED)
+ScreenSaver v0.5.8 · Build 19 · 2026-11-29 · Changelog (vorher Bildschirmschoner LED)
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.5.8 · Build 19 · 29.11.2026 17:15
+- neu: Icon "SS" und Schriftzug "SCREENSAVER" in der Logo-Schrift Hypik (Regelwerk P58, Vorlage Desktop\Claude\Icons\ScreenSaver.svg); ersetzt die Fassung in Over There. Silber-Verlauf, Icon auf Carbon-Kachel wie bisher; Resources\Icon.ico (16 bis 256 px) und Resources\Logo-ScreenSaver.png
+- besser: Rechtstexte (Nutzungsbedingungen) mit Abschnitt "6. Schriften": Logo-Schrift Hypik von Matt Cole Wilson mit Link, Inter (Regelwerk P59)
+- besser: Phasen-Abzeichen rückt nach rechts, weil der neue Schriftzug breiter ist
+- intern: Quellen der Grafiken als Resources\Icon.svg und Resources\Logo-ScreenSaver.svg (mit Inkscape gerendert); README.md mit Abschnitt "Schriften" für das GitHub-Repo
+- Hinweis: die Laufschrift bietet weiterhin Over There als Schrift an (P58 gilt für Logos und Schriftzüge)
 
 v0.5.7 · Build 18 · 27.11.2026 18:35
 - fix: Windows Defender meldete ScreenSaver-Setup-v0.5.6-Build17.exe als "potenziell unerwünschte App", Kategorie "Einstellungsveränderer" (Warnstufe hoch, Quarantäne). Wahrscheinliche Auslöser: der Installer schrieb SCRNSAVE.EXE / ScreenSaveActive in die Registry (Aufgabe "Als Bildschirmschoner einstellen" und Umstellung vom alten Namen) und beendete Prozesse mit taskkill; dazu kommt, dass die Datei unsigniert und neu ist
