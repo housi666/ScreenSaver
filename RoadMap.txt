@@ -1,4 +1,4 @@
-ScreenSaver v0.5.7 · Build 18 · 27.11.2026 · Phase 2 (Pre-Alpha)
+ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Phase 2 (Pre-Alpha)
 RoadMap · Stand: 29.11.2026 (v0.5.7) · kurz und knapp
 Zeiten = Schweizer Zeit · Umsetzung erst nach Freigabe durch Housi
 

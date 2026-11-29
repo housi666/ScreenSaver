@@ -1,5 +1,6 @@
+@rem ScreenSaver v0.5.7 - Build 18 - 2026-11-27
 @echo off
-rem ScreenSaver v0.3.2 - Build-Skript (Doppelklick).
+rem ScreenSaver - Build-Skript (Doppelklick).
 rem Baut build\ScreenSaver.scr, legt es in fertig\ ab und baut danach den Installer (Inno Setup), falls installiert.
 rem Jede Version bleibt in Versionen\ archiviert. Alle Meldungen stehen auch in build\build-log.txt.
 rem Hinweis: keine Klammerbloecke verwenden, sonst bricht die Batch-Datei bei Klammern in Meldungen ab.
