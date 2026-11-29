@@ -1,4 +1,4 @@
-ScreenSaver (vorher Bildschirmschoner LED) – Changelog
+ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Changelog (vorher Bildschirmschoner LED)
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
@@ -75,9 +75,9 @@ v0.3.2 · Build 7 · 26.11.2026 23:05
 v0.3.1 · Build 6 · 26.11.2026 23:25
 - neu: Housi-Logo oben links am Gerät statt des Programmnamens (aus "Housi Logo Schwarz.svg", als Resources\Logo.png in Silber #b8bdc6 umgesetzt, da Schwarz auf dem Carbon-Gehäuse nicht sichtbar wäre)
 - intern: build.bat ohne Klammerblöcke (Syntaxfehler brach das Skript sofort ab), schreibt Protokoll nach build\build-log.txt und bleibt immer offen
-- geändert: Kopfbereich des Geräts höher (Logo 66 Einheiten hoch), Blende und Glas entsprechend etwas niedriger
+- besser: Kopfbereich des Geräts höher (Logo 66 Einheiten hoch), Blende und Glas entsprechend etwas niedriger
 
-v0.3.1 · Build 6 · 26.11.2026 23:10
+v0.3.0 · Build 5 · 26.11.2026 23:10
 - neu: Einstellungsfenster im Carbon-Stil nach Regelwerk (Direct2D): glänzende Display-Knöpfe in eigenen Farben mit gemeinsamem Lichtstreifen und Klick-Animation, Live-Vorschau, Schrift Inter eingebettet
 - neu: Gerätegrösse einstellbar (30 bis 100 Prozent, Schritt 5); die Vorschau zeigt das Gerät in einem Bildschirm in dieser Grösse
 - neu: Support-Fenster (Instagram, TikTok housi_666), Rechtstexte (Nutzungsbedingungen, Datenschutz, Fassung 26.11.2026), Changelog-Fenster (dreifach aufklappbar), Phasen-Abzeichen "Pre-Alpha" mit Hinweis
@@ -104,8 +104,7 @@ v0.2.0 · Build 3 · 26.11.2026 22:50
 
 v0.1.1 · Build 2 · 26.11.2026 21:59
 - Konzept: keine feste Akzentfarbe, Monitore wählbar je nach Hardware (zum Testen ein Monitor), kein Tipps-Fenster (Abweichung vom Regelwerk, begründet), Name bestätigt
--
+
 v0.1.0 · Build 1 · 23.11.2026 22:30
 - neu: Projektgerüst in Phase 0 (Konzept.md, RoadMap.txt, Changelog.txt)
 - Entscheide Housi: Ordner Desktop\Claude\Bildschirmschoner, Look Carbon-Gerät mit Glasdisplay, Anzeige per Option umstellbar
--
