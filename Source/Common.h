@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.8 · Build 19 · 2026-11-29 · Pre-Alpha (Phase 2)
 // Gemeinsame Teile: Einbindungen, Einstellungen, Monitore, Farbverläufe, LED-Matrix
 #pragma once
 

@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.7 · Build 18 · 2026-11-27 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.8 · Build 19 · 2026-11-29 · Pre-Alpha (Phase 2)
 // Windows-Bildschirmschoner (.scr): Carbon-Gerät mit Glasdisplay und LED-Matrix 16 x 64.
 // Aufrufe: /s = Bildschirmschoner, /c = Einstellungen, /p <HWND> = Vorschau im Windows-Dialog.
 // Technik: Win32 + Direct2D + DirectWrite + WinHTTP, keine weiteren Abhängigkeiten.
