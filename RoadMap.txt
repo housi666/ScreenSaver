@@ -1,5 +1,5 @@
-ScreenSaver v0.5.8 · Build 19 · 2026-11-29 · Phase 2 (Pre-Alpha)
-RoadMap · Stand: 29.11.2026 (v0.5.8) · kurz und knapp
+ScreenSaver v0.5.9 · Build 20 · 2026-11-29 · Phase 2 (Pre-Alpha)
+RoadMap · Stand: 29.11.2026 (v0.5.9) · kurz und knapp
 Zeiten = Schweizer Zeit · Umsetzung erst nach Freigabe durch Housi
 
 FAHRPLAN
@@ -58,6 +58,7 @@ Gross
 27.11.2026  v0.4.0: Modi Uhr + Datum, Plasma, Wellen, Wechseln
 27.11.2026  Update-Funktion end-to-end getestet (v0.3.2 -> v0.3.3 -> v0.3.4)
 Mittel
+29.11.2026  v0.5.9: Icon und Schriftzug im Regenbogen-Verlauf wie StageMate und Lyricster
 29.11.2026  v0.5.8: Icon und Schriftzug in Hypik (P58), Quellenhinweis Hypik in Rechtstexten und README (P59)
 27.11.2026  v0.5.4: wählbares Gerätelogo (in v0.5.5 wieder entfernt, Entscheid Housi)
 27.11.2026  v0.5.2: Laufschrift abgeschnitten behoben (Tinte vermessen, auf 14 von 16 Zeilen skaliert)
