@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.9 · Build 20 · 2026-11-29 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Pre-Alpha (Phase 2)
 // Windows-Bildschirmschoner (.scr): Carbon-Gerät mit Glasdisplay und LED-Matrix 16 x 64.
 // Aufrufe: /s = Bildschirmschoner, /c = Einstellungen, /p <HWND> = Vorschau im Windows-Dialog.
 // Technik: Win32 + Direct2D + DirectWrite + WinHTTP, keine weiteren Abhängigkeiten.
@@ -82,9 +82,22 @@ static LRESULT CALLBACK SaverProc (HWND h, UINT msg, WPARAM wp, LPARAM lp)
 
         case WM_KEYDOWN: case WM_SYSKEYDOWN:
         case WM_LBUTTONDOWN: case WM_RBUTTONDOWN: case WM_MBUTTONDOWN:
+        case WM_MOUSEWHEEL: case WM_MOUSEHWHEEL:
             if (inputActive)
                 QuitSaver();
             return 0;
+
+        // Seitentasten der Maus (Zurück/Vor): direkt als XBUTTON oder, je nach Maustreiber,
+        // als WM_APPCOMMAND (Browser zurück/vor) oder als Taste VK_BROWSER_BACK/FORWARD (oben in WM_KEYDOWN)
+        case WM_XBUTTONDOWN: case WM_XBUTTONUP: case WM_XBUTTONDBLCLK:
+            if (inputActive)
+                QuitSaver();
+            return TRUE;
+
+        case WM_APPCOMMAND:
+            if (inputActive)
+                QuitSaver();
+            return TRUE;
 
         case WM_MOUSEMOVE:
             if (inputActive)

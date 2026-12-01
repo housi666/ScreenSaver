@@ -1,4 +1,4 @@
-ScreenSaver v0.5.9 · Build 20 · 2026-11-29
+ScreenSaver v0.5.10 · Build 21 · 2026-11-29
 
 # ScreenSaver
 

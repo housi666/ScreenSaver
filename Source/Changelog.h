@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.9 · Build 20 · 2026-11-29 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Pre-Alpha (Phase 2)
 // Changelog im Programm (Regelwerk: eine Liste im Programm, neueste Version zuerst; Typen neu, besser, fix, intern)
 #pragma once
 #include "Common.h"
@@ -10,6 +10,9 @@ static const std::vector<ClVersion>& AppChangelog()
 {
     static const std::vector<ClVersion> v =
     {
+        { L"0.5.10", L"2026-11-29", {
+            { L"fix",    L"Seitentasten der Maus (Zurück/Vor) und Mausrad beenden den Bildschirmschoner, bei allen Mäusen" },
+            { L"neu",    L"In den Einstellungen schliesst die Zurück-Taste der Maus das offene Fenster (wie Esc)" } } },
         { L"0.5.9", L"2026-11-29", {
             { L"besser", L"Icon und Schriftzug bunt im Regenbogen-Verlauf wie StageMate und Lyricster (statt Silber)" } } },
         { L"0.5.8", L"2026-11-29", {

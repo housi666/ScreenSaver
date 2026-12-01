@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.9 · Build 20 · 2026-11-29 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Pre-Alpha (Phase 2)
 // Rechtstexte (Vorlagen, keine Rechtsberatung). Fassung siehe BSL_LEGAL_DATE in Version.h
 #pragma once
 #include "Common.h"
