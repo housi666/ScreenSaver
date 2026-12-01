@@ -1,7 +1,13 @@
-ScreenSaver v0.5.9 · Build 20 · 2026-11-29 · Changelog (vorher Bildschirmschoner LED)
+ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Changelog (vorher Bildschirmschoner LED)
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.5.10 · Build 21 · 29.11.2026 23:32
+- fix: Seitentasten der Maus (Zurück/Vor) beenden den Bildschirmschoner, egal ob die Maus sie als Maustaste (XBUTTON), als Befehl (WM_APPCOMMAND) oder als Taste (Browser zurück/vor) meldet; vorher lief er bei manchen Mäusen weiter
+- fix: Mausrad (auch seitlich) beendet den Bildschirmschoner
+- neu: In den Einstellungen schliesst die Zurück-Taste der Maus das offene Fenster (wie Esc); die Vor-Taste hat dort keine Funktion
+- Hinweis: auf Housis Mäusen noch nicht getestet
 
 v0.5.9 · Build 20 · 29.11.2026 20:22
 - besser: Icon "SS" und Schriftzug "SCREENSAVER" bunt im Regenbogen-Verlauf wie StageMate und Lyricster (Wunsch Housi): #e8a33d, #ff2d78, #9040f0, #2a6bff, #1ba3a8 von links nach rechts; vorher Silber. Kachel des Icons bleibt Carbon

@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.9 · Build 20 · 2026-11-29 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Pre-Alpha (Phase 2)
 // Einstellungsfenster im Carbon-Stil nach Regelwerk (Direct2D, eigene Bedienelemente):
 // glänzende Display-Knöpfe in eigenen Farben mit Klick-Animation, Support, Rechtstexte, Changelog,
 // Phasen-Abzeichen, Update. Kein Tipps-Fenster (Abweichung, siehe Konzept.md).
@@ -1195,7 +1195,7 @@ static LRESULT CALLBACK UiProc (HWND h, UINT msg, WPARAM wp, LPARAM lp)
             return 0;
 
         case WM_KEYDOWN:
-            if (A && wp == VK_ESCAPE && A->modal != M_None)
+            if (A && (wp == VK_ESCAPE || wp == VK_BROWSER_BACK) && A->modal != M_None)
             {
                 OpenModal (*A, M_None);
                 return 0;
@@ -1288,6 +1288,27 @@ static LRESULT CALLBACK UiProc (HWND h, UINT msg, WPARAM wp, LPARAM lp)
                 }
             }
             return UiProc (h, WM_LBUTTONDOWN, wp, lp);
+
+        // Seitentasten der Maus: Zurück schliesst das offene Fenster (wie Esc), Vor hat keine Funktion.
+        // Direkt als XBUTTON oder, je nach Maustreiber, als WM_APPCOMMAND bzw. Taste VK_BROWSER_BACK (in WM_KEYDOWN).
+        case WM_XBUTTONUP:
+            if (A && GET_XBUTTON_WPARAM (wp) == XBUTTON1 && A->modal != M_None)
+                OpenModal (*A, M_None);
+            return TRUE;                                                      // kein zusätzliches WM_APPCOMMAND
+
+        case WM_XBUTTONDOWN: case WM_XBUTTONDBLCLK:
+            return TRUE;
+
+        case WM_APPCOMMAND:
+            if (GET_APPCOMMAND_LPARAM (lp) == APPCOMMAND_BROWSER_BACKWARD)
+            {
+                if (A && A->modal != M_None)
+                    OpenModal (*A, M_None);
+                return TRUE;
+            }
+            if (GET_APPCOMMAND_LPARAM (lp) == APPCOMMAND_BROWSER_FORWARD)
+                return TRUE;
+            break;
 
         case WM_CLOSE:
             DestroyWindow (h);

@@ -1,4 +1,4 @@
-ScreenSaver v0.5.9 · Build 20 · 2026-11-29 · Phase 2 (Pre-Alpha) – Konzept
+ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Phase 2 (Pre-Alpha) – Konzept
 
 Status: Phasen 1 bis 3 freigegeben und gebaut, Phase 2 in Arbeit. Neue Punkte erst nach Freigabe durch Housi.
 Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carbon gelesen · [Regelwerk] = aus Rules · [Vorschlag] = neu, zur Entscheidung · [Offen] = ungeklärt
@@ -53,8 +53,8 @@ Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carb
 - Mehrere Monitore mit unterschiedlicher Auflösung/Skalierung (DPI) sauber testen.
 - Zeichenregeln und Sprache: Deutsch zuerst, Englisch später (Regelwerk).
 
-## 7. Stand (v0.5.9, Build 20, nachgeführt 29.11.2026)
-- Phase 1 abgeschlossen: .scr mit /s, /c, /p; Carbon-Gerät mit Glasdisplay; LED-Matrix 16 × 64 mit Glow; Pixel-Shift; Monitor-Auswahl; Beenden bei Taste, Klick oder Mausbewegung.
+## 7. Stand (v0.5.10, Build 21, nachgeführt 29.11.2026)
+- Phase 1 abgeschlossen: .scr mit /s, /c, /p; Carbon-Gerät mit Glasdisplay; LED-Matrix 16 × 64 mit Glow; Pixel-Shift; Monitor-Auswahl; Beenden bei Taste, Klick oder Mausbewegung; seit v0.5.10 auch bei Mausrad und den Seitentasten der Maus (Zurück/Vor, egal wie der Maustreiber sie meldet).
 - Phase 2 (in Arbeit): Einstellungsfenster im Carbon-Stil mit glänzenden Display-Knöpfen, Live-Vorschau und Gerätegrösse (30 bis 100 Prozent).
   - Knopffarben nach Gruppe: Verlauf Magenta, Tempo Blau, Grösse Indigo, Sekundenleiste Petrol, Verschieben Violett, Monitore Grün, Support Wein, Update Neonpink, Phase Gelb; gemeinsamer Lichtstreifen, Klick-Animation beim Loslassen, bei „weniger Bewegung“ ohne Streifen.
   - Live-Vorschau: Bildschirm im Seitenverhältnis des Hauptmonitors, Gerätegrösse Schritt 5, Standard 80; Pixel-Shift nur im freien Rand. Housi-Logo oben links (Resources\Logo.png in Silber #b8bdc6).
