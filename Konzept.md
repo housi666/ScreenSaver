@@ -1,4 +1,4 @@
-ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Phase 2 (Pre-Alpha) – Konzept
+ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Phase 2 (Pre-Alpha) – Konzept
 
 Status: Phasen 1 bis 3 freigegeben und gebaut, Phase 2 in Arbeit. Neue Punkte erst nach Freigabe durch Housi.
 Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carbon gelesen · [Regelwerk] = aus Rules · [Vorschlag] = neu, zur Entscheidung · [Offen] = ungeklärt
@@ -36,8 +36,8 @@ Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carb
   1. Uhr & Datum (Punktmatrix-Ziffern), mit wanderndem Farbverlauf
   2. Laufschrift mit eigenem Text (z. B. Bandname, Spruch)
   3. Farbverlauf-Flächen / Plasma über die ganze LED-Matrix
-  4. Wellen, Equalizer-Balken (Animation ohne Ton)
-  5. Später: Reaktion auf den PC-Ton (Audio-Loopback) [Zukunft]
+  4. Wellen, Equalizer-Balken (bei Stille Animation, mit PC-Ton echte Frequenzen seit v0.6.0)
+  5. Reaktion auf den PC-Ton (Audio-Loopback), umgesetzt in v0.6.0, Schalter „Auf Ton reagieren“
 - [Vorschlag] Option „Modi abwechseln“ mit Dauer je Modus (Rotation) oder fester Modus.
 - [Vorschlag] Farbverläufe: Auswahl aus Voreinstellungen (Regenbogen, Feuer, Eis, Metal-Rot/Magenta usw.) und zwei eigene Farben; Geschwindigkeit und Richtung einstellbar.
 
@@ -53,7 +53,7 @@ Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carb
 - Mehrere Monitore mit unterschiedlicher Auflösung/Skalierung (DPI) sauber testen.
 - Zeichenregeln und Sprache: Deutsch zuerst, Englisch später (Regelwerk).
 
-## 7. Stand (v0.5.10, Build 21, nachgeführt 29.11.2026)
+## 7. Stand (v0.6.0, Build 22, nachgeführt 05.12.2026)
 - Phase 1 abgeschlossen: .scr mit /s, /c, /p; Carbon-Gerät mit Glasdisplay; LED-Matrix 16 × 64 mit Glow; Pixel-Shift; Monitor-Auswahl; Beenden bei Taste, Klick oder Mausbewegung; seit v0.5.10 auch bei Mausrad und den Seitentasten der Maus (Zurück/Vor, egal wie der Maustreiber sie meldet).
 - Phase 2 (in Arbeit): Einstellungsfenster im Carbon-Stil mit glänzenden Display-Knöpfen, Live-Vorschau und Gerätegrösse (30 bis 100 Prozent).
   - Knopffarben nach Gruppe: Verlauf Magenta, Tempo Blau, Grösse Indigo, Sekundenleiste Petrol, Verschieben Violett, Monitore Grün, Support Wein, Update Neonpink, Phase Gelb; gemeinsamer Lichtstreifen, Klick-Animation beim Loslassen, bei „weniger Bewegung“ ohne Streifen.
@@ -61,9 +61,10 @@ Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carb
   - Modi (v0.4.0): Uhr, Uhr + Datum, Plasma, Wellen, Wechseln.
   - Laufschrift (v0.5.0 bis v0.5.3): eigener Text (max. 200 Zeichen), Schriften Inter, Over There, Comic Sans MS, Impact; Text wird vermessen und auf 14 von 16 Zeilen skaliert; Textfeld mit Markieren, Kopieren/Einfügen, Rückgängig und Rechtsklick-Menü.
   - Modus T.2.B (v0.5.5, v0.5.6): fester Lauftext „T  .  2  .  B“, immer in Impact.
+  - Auf Ton reagieren (v0.6.0, Schalter unter Optionen, Standard ein, Farbe Orange #e8a33d): WASAPI-Loopback des Standard-Wiedergabegeräts (Source\Audio.h, eigener Thread, FFT 2048). Wellen zeigen 16 Frequenzbänder (40 Hz bis 16 kHz), der Farbverlauf wandert je nach Lautstärke schneller, beim Bassschlag leuchten die LEDs kurz auf. Bei Stille alles wie ohne Ton. Kein Mikrofon, nichts wird aufgenommen; in der /p-Vorschau aus.
   - Icon „SS“ und Schriftzug „SCREENSAVER“ seit v0.5.8 in der Logo-Schrift Hypik, seit v0.5.9 im Regenbogen-Verlauf wie StageMate und Lyricster (Regelwerk P58, Quellenhinweis P59 in Rechtstexten und README.md); vorher Over There (v0.5.1).
 - Phase 3 abgeschlossen: Installer (Inno Setup, System32, gleiche AppId), Update nach Regelwerk über GitHub housi666/ScreenSaver (end-to-end getestet 27.11.2026; Prüfen nur auf Knopfdruck oder beim Öffnen, Standard aus; Ladebalken, SHA-256-Prüfung; im Schonermodus nie Netzwerk), Support-Fenster, Changelog-Fenster (Typen neu/besser/fix/intern), Rechtstexte mit zwei Reitern, Phasen-Abzeichen.
 - v0.5.7: Installer ändert keine Windows-Einstellungen mehr (Defender-Meldung „Einstellungsveränderer“); er öffnet am Ende den Windows-Dialog „Bildschirmschonereinstellungen“. Prozesse werden über den Restart Manager statt taskkill beendet.
 - Abweichungen vom Regelwerk: kein Tipps-Fenster (Platz); Zoom per Mausrad nicht sinnvoll bei Vollbild, stattdessen Gerätegrösse; Rechtstexte ohne „Akzeptieren“ beim Anmelden (es gibt kein Profil); Inter nur in Regular und Bold (wie RoutedMidi); Changelog-Titel ohne Emoji; Installer setzt den Bildschirmschoner nicht mehr selbst (seit v0.5.7).
 - Noch offen: Test der Modi aus v0.4.0 und v0.5.x auf Windows; Vorschau im Windows-Dialog /p (F11); Phase 4 (Feinschliff, DPI, mehrere Monitore, Release 1.0.0).
-- Build: build.bat (Visual Studio mit C++-Werkzeugen, optional Inno Setup), Ergebnis in fertig\, Archiv in Versionen\.
+- Build: build.bat (Visual Studio mit C++-Werkzeugen, optional Inno Setup), Ergebnis in fertig\; in Versionen\ bleibt nur die neueste Version, ältere kommen in den Papierkorb (Regelwerk P60). Veröffentlichen mit veroeffentlichen.bat: Push, GitHub-Release, ältere Releases löschen (Tags bleiben).

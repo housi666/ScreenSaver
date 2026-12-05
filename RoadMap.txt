@@ -1,5 +1,5 @@
-ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Phase 2 (Pre-Alpha)
-RoadMap · Stand: 29.11.2026 (v0.5.10) · kurz und knapp
+ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Phase 2 (Pre-Alpha)
+RoadMap · Stand: 05.12.2026 (v0.6.0) · kurz und knapp
 Zeiten = Schweizer Zeit · Umsetzung erst nach Freigabe durch Housi
 
 FAHRPLAN
@@ -23,7 +23,7 @@ OPTIONAL
 [ ]
 ZUKUNFT
 [ ]
-[ ] Reaktion auf den PC-Ton (Audio-Loopback)
+[x] Reaktion auf den PC-Ton (Audio-Loopback), v0.6.0
 
 OFFEN
 -----
@@ -45,11 +45,12 @@ F7  Monitore wählbar je nach Hardware, zum Testen ein Monitor
 
 ZUKUNFT
 -------
-Audio-Reaktion, weitere Themes (Carbon ist das erste)
+weitere Themes (Carbon ist das erste)
 
 ERLEDIGT
 --------
 Gross
+05.12.2026  v0.6.0: Auf Ton reagieren (Wellen mit echten Frequenzen, Farbverlauf im Takt, Aufleuchten beim Bassschlag)
 27.11.2026  v0.5.7: Installer ändert keine Windows-Einstellungen mehr (Defender-Meldung), öffnet stattdessen den Windows-Dialog
 27.11.2026  v0.5.5: Modus T.2.B (fester Lauftext)
 27.11.2026  v0.5.3: Textfeld der Laufschrift mit Markieren, Kopieren/Einfügen, Rückgängig, Rechtsklick-Menü

@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Pre-Alpha (Phase 2)
 // Windows-Bildschirmschoner (.scr): Carbon-Gerät mit Glasdisplay und LED-Matrix 16 x 64.
 // Aufrufe: /s = Bildschirmschoner, /c = Einstellungen, /p <HWND> = Vorschau im Windows-Dialog.
 // Technik: Win32 + Direct2D + DirectWrite + WinHTTP, keine weiteren Abhängigkeiten.
@@ -237,6 +237,7 @@ int WINAPI wWinMain (HINSTANCE hi, HINSTANCE, LPWSTR, int)
         else if (mode == L'p' || mode == L'l')
         {
             std::wstring num = a1.size() > 3 ? a1.substr (3) : a2;   // "/p:1234" oder "/p 1234"
+            gAudioAllowed = false;                                    // kleine Vorschau: kein Ton
             result = RunPreview (hi, (HWND) (ULONG_PTR) _wtoi64 (num.c_str()));
         }
         else
@@ -251,6 +252,7 @@ int WINAPI wWinMain (HINSTANCE hi, HINSTANCE, LPWSTR, int)
 
     if (argv)
         LocalFree (argv);
+    AudioShutdown();
     ReleaseGraphics();
     CoUninitialize();
     return result;

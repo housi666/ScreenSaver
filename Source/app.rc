@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Ressourcen: Icon, Schrift Inter (OFL), Logos
+// ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Ressourcen: Icon, Schrift Inter (OFL), Logos
 // Programm-Icon "ss" (erstes Icon = Icon der .scr im Explorer)
 1 ICON "..\\Resources\\Icon.ico"
 104 RCDATA "..\\Resources\\Logo-ScreenSaver.png"

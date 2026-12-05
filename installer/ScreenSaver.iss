@@ -1,4 +1,4 @@
-; ScreenSaver v0.5.10 · Build 21 · 2026-11-29
+; ScreenSaver v0.6.0 · Build 22 · 2026-12-05
 ; Installer fuer ScreenSaver (Inno Setup 6 oder 7), Aufbau wie RoutedMidi
 ; Updates: gleiche AppId -> neue Version ersetzt die alte (Installer einfach neu starten, Einstellungen bleiben erhalten).
 ; AppVersion und AppBuild werden von build.bat automatisch uebergeben.
