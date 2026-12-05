@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Pre-Alpha (Phase 2)
 // Einstellungsfenster im Carbon-Stil nach Regelwerk (Direct2D, eigene Bedienelemente):
 // glänzende Display-Knöpfe in eigenen Farben mit Klick-Animation, Support, Rechtstexte, Changelog,
 // Phasen-Abzeichen, Update. Kein Tipps-Fenster (Abweichung, siehe Konzept.md).
@@ -14,7 +14,7 @@ enum BtnId
 {
     B_None = 0, B_Close = 1, B_Support, B_Update, B_Phase, B_ModalClose,
     B_Pal0 = 10,                       // 10..14
-    B_TempoMinus = 20, B_TempoPlus, B_SizeMinus, B_SizePlus, B_Seconds, B_Shift,
+    B_TempoMinus = 20, B_TempoPlus, B_SizeMinus, B_SizePlus, B_Seconds, B_Shift, B_Sound,
     B_Mode0 = 30,                      // 30..36
     B_ScrollEdit = 37, B_Font0 = 50,   // 50..53
     B_Mon0 = 40,                       // 40..47
@@ -367,7 +367,9 @@ static void DrawBackground (UiApp& A, double t, const D2D1::Matrix3x2F& base)
     AddBtn (A, LB, MakeBtn (592, 502, 154, 38, L"Sekundenleiste", 0x1ba3a8, B_Seconds, A.S.secondsBar), live);
     AddBtn (A, LB, MakeBtn (758, 502, 154, 38, L"Verschieben", 0x9040f0, B_Shift, A.S.pixelShift), live);
 
-    Txt (A.R, L"Änderungen werden sofort gespeichert.", Fmt (13.f), D2D1::RectF (592, 552, 912, 572), 0x6b6e7c);
+    AddBtn (A, LB, MakeBtn (592, 548, 320, 38, L"Auf Ton reagieren", 0xe8a33d, B_Sound, A.S.soundReact), live);
+
+    Txt (A.R, L"Änderungen werden\nsofort gespeichert.", Fmt (13.f), D2D1::RectF (592, 609, 770, 646), 0x6b6e7c);
     AddBtn (A, LB, MakeBtn (782, 606, 130, 38, L"Schliessen", 0x6b6e7c, B_Close), live);
 }
 
@@ -1037,6 +1039,7 @@ static void Activate (UiApp& A, int id)
         case B_SizePlus:    A.S.size = std::min (100, A.S.size + 5); save = true; break;
         case B_Seconds:     A.S.secondsBar = ! A.S.secondsBar; save = true; break;
         case B_Shift:       A.S.pixelShift = ! A.S.pixelShift; save = true; break;
+        case B_Sound:       A.S.soundReact = ! A.S.soundReact; save = true; break;
         case B_Insta:       OpenUrl (L"https://www.instagram.com/housi_666/"); return;
         case B_TikTok:      OpenUrl (L"https://www.tiktok.com/@housi_666"); return;
         case B_Terms:       OpenModal (A, M_Legal); A.legalTab = 0; return;

@@ -1,7 +1,16 @@
-ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Changelog (vorher Bildschirmschoner LED)
+ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Changelog (vorher Bildschirmschoner LED)
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.6.0 · Build 22 · 05.12.2026 11:06
+- neu: Auf Ton reagieren (Wunsch Housi): ScreenSaver misst den Ton, der gerade am PC läuft (WASAPI-Loopback des Standard-Wiedergabegeräts; kein Mikrofon, nichts wird aufgenommen, gespeichert oder gesendet)
+- neu: Modus Wellen zeigt bei laufendem Ton die echten Frequenzen in 16 Balken (40 Hz bis 16 kHz, links Bass, rechts Höhen, automatische Verstärkung); bei Stille wie bisher die simulierten Wellen, mit weichem Übergang
+- neu: In allen Modi wandert der Farbverlauf je nach Lautstärke bis viermal so schnell, Plasma und Wellen bewegen sich schneller; beim Bassschlag leuchten die LEDs kurz auf
+- neu: Schalter "Auf Ton reagieren" in den Einstellungen unter Optionen (Standard: ein); die Live-Vorschau reagiert ebenfalls
+- besser: Datenschutzerklärung mit Abschnitt "Reaktion auf den PC-Ton" (Fassung 05.12.2026)
+- intern: neues Modul Source\Audio.h (eigener Thread, FFT 2048, wechselt automatisch mit dem Standard-Wiedergabegerät); in der kleinen Vorschau im Windows-Dialog (/p) aus
+- intern: Regelwerk P60: build.bat legt ältere Versionen aus Versionen\ in den Papierkorb, neues veroeffentlichen.bat (Push, Release, ältere Releases löschen, Tags bleiben)
 
 v0.5.10 · Build 21 · 29.11.2026 23:32
 - fix: Seitentasten der Maus (Zurück/Vor) beenden den Bildschirmschoner, egal ob die Maus sie als Maustaste (XBUTTON), als Befehl (WM_APPCOMMAND) oder als Taste (Browser zurück/vor) meldet; vorher lief er bei manchen Mäusen weiter

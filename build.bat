@@ -1,8 +1,8 @@
-@rem ScreenSaver v0.5.10 - Build 21 - 2026-11-29
+@rem ScreenSaver v0.6.0 - Build 22 - 2026-12-05
 @echo off
 rem ScreenSaver - Build-Skript (Doppelklick).
 rem Baut build\ScreenSaver.scr, legt es in fertig\ ab und baut danach den Installer (Inno Setup), falls installiert.
-rem Jede Version bleibt in Versionen\ archiviert. Alle Meldungen stehen auch in build\build-log.txt.
+rem In Versionen\ bleibt nur die neueste Version, aeltere kommen in den Papierkorb (Regelwerk P60). Alle Meldungen stehen auch in build\build-log.txt.
 rem Hinweis: keine Klammerbloecke verwenden, sonst bricht die Batch-Datei bei Klammern in Meldungen ab.
 setlocal
 cd /d "%~dp0"
@@ -64,10 +64,17 @@ if errorlevel 1 goto :isfail
 copy /y "installer\Output\ScreenSaver-Setup-v%VER%-Build%BLD%.exe" "fertig\" >nul
 copy /y "installer\Output\ScreenSaver-Setup-v%VER%-Build%BLD%.exe" "Versionen\" >nul
 echo Installer: fertig\ScreenSaver-Setup-v%VER%-Build%BLD%.exe
+call :aufraeumen
 exit /b 0
 
 :noiscc
 echo Inno Setup wurde nicht gefunden, der Installer wurde nicht gebaut.
+call :aufraeumen
+exit /b 0
+
+:aufraeumen
+rem Regelwerk P60: in Versionen\ bleibt nur die neueste Version, aeltere kommen in den Papierkorb (nie endgueltig loeschen)
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Add-Type -AssemblyName Microsoft.VisualBasic; Get-ChildItem -LiteralPath 'Versionen' -File | Where-Object { $_.Name -ne 'ScreenSaver_v%VER%.scr' -and $_.Name -ne 'ScreenSaver-Setup-v%VER%-Build%BLD%.exe' } | ForEach-Object { [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($_.FullName, 'OnlyErrorDialogs', 'SendToRecycleBin'); Write-Host ('Alte Version in den Papierkorb: ' + $_.Name) }"
 exit /b 0
 
 :novs

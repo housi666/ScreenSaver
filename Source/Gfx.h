@@ -1,7 +1,8 @@
-// ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Pre-Alpha (Phase 2)
 // Grafik: Direct2D/DirectWrite, Inter aus den Ressourcen, Logo, Gerät mit LED-Matrix
 #pragma once
 #include "Common.h"
+#include "Audio.h"
 
 static ID2D1Factory*        gD2D   = nullptr;
 static IDWriteFactory*      gDW    = nullptr;
@@ -444,19 +445,25 @@ static void DrawDevice (Renderer& R, const Settings& S, double t, float x0, floa
         g->Release();
     }
 
+    // PC-Ton (nur wenn eingeschaltet; still = alles 0, dann läuft alles wie ohne Ton)
+    AudioEnsure (S.soundReact);
+    const AudioFrame au = S.soundReact ? AudioGet() : AudioFrame {};
+
     // LED-Matrix
     LedMatrix m;
     const TextStrip* ts  = (S.mode == 4 || S.mode == 5) ? &GetTextStrip (S.scrollText, S.scrollFont) : nullptr;
     const TextStrip* ts2 = (S.mode == 4 || S.mode == 6) ? &GetTextStrip (kT2BText, kT2BFont, gStrip2) : nullptr;
     BuildContent (m, S.mode, t, S.speed, S.secondsBar, ts ? &ts->lv : nullptr, ts ? ts->cols : 0,
-                  ts2 ? &ts2->lv : nullptr, ts2 ? ts2->cols : 0);
+                  ts2 ? &ts2->lv : nullptr, ts2 ? ts2->cols : 0, &au);
 
     const float padX = 28.f, padY = 28.f;
     const float gx = glassR.left + padX, gy = glassR.top + padY;
     const float pitchX = (glassR.right - glassR.left - 2 * padX) / (float) kCols;
     const float pitchY = (glassR.bottom - glassR.top - 2 * padY) / (float) kRows;
     const float rad = std::min (pitchX, pitchY) * 0.36f;
-    const float tf = (float) t * (float) S.speed * 0.01f;      // Zyklen pro Sekunde
+    // Zyklen pro Sekunde; mit PC-Ton wandert der Verlauf je nach Lautstärke bis viermal so schnell
+    const float tf = (float) (t + au.phase * 3.0) * (float) S.speed * 0.01f;
+    const float flash = au.beat;                                  // Bassschlag: LEDs leuchten kurz auf
 
     for (int r = 0; r < kRows; ++r)
     {
@@ -465,16 +472,19 @@ static void DrawDevice (Renderer& R, const Settings& S, double t, float x0, floa
             const float cx = gx + ((float) c + 0.5f) * pitchX;
             const float cy = gy + ((float) r + 0.5f) * pitchY;
             const float gpos = (float) c / (float) kCols * 0.8f + (float) r / (float) kRows * 0.1f - tf;
-            const Col col = PaletteColour (S.palette, m.customPos ? m.pos[r][c] - tf : gpos);
+            Col col = PaletteColour (S.palette, m.customPos ? m.pos[r][c] - tf : gpos);
+            if (flash > 0.01f)
+                col = Lerp (col, Col { 1.f, 1.f, 1.f }, flash * 0.22f);
             const float k = m.lv[r][c];
-            const Col off = Lerp (FromHex (0x15171b), col, 0.07f);   // ausgeschaltete LED mit einem Hauch des Verlaufs
+            const Col off = Lerp (FromHex (0x15171b), col, 0.07f + 0.08f * flash);   // ausgeschaltete LED mit einem Hauch des Verlaufs
 
             if (k > 0.02f)
             {
-                // Schein, Kern, Glanzpunkt (Stärke folgt der Helligkeit)
-                br->SetColor (D2D1::ColorF (col.r, col.g, col.b, 0.10f * k));
+                // Schein, Kern, Glanzpunkt (Stärke folgt der Helligkeit, beim Bassschlag stärker)
+                const float glow = 1.f + flash * 1.3f;
+                br->SetColor (D2D1::ColorF (col.r, col.g, col.b, std::min (1.f, 0.10f * k * glow)));
                 rt->FillEllipse (D2D1::Ellipse (D2D1::Point2F (cx, cy), rad * 2.1f, rad * 2.1f), br);
-                br->SetColor (D2D1::ColorF (col.r, col.g, col.b, 0.22f * k));
+                br->SetColor (D2D1::ColorF (col.r, col.g, col.b, std::min (1.f, 0.22f * k * glow)));
                 rt->FillEllipse (D2D1::Ellipse (D2D1::Point2F (cx, cy), rad * 1.45f, rad * 1.45f), br);
                 const Col core = Lerp (off, col, k);
                 br->SetColor (D2D1::ColorF (core.r, core.g, core.b, 1.f));

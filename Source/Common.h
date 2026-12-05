@@ -1,4 +1,4 @@
-// ScreenSaver v0.5.10 · Build 21 · 2026-11-29 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Pre-Alpha (Phase 2)
 // Gemeinsame Teile: Einbindungen, Einstellungen, Monitore, Farbverläufe, LED-Matrix
 #pragma once
 
@@ -68,6 +68,7 @@ struct Settings
     int  size       = 80;     // Gerätegrösse in Prozent des Bildschirms, 30..100
     bool secondsBar = true;   // Sekundenleiste in der untersten LED-Zeile
     bool pixelShift = true;   // Gerät wandert langsam (gegen Einbrennen)
+    bool soundReact = true;   // auf den PC-Ton reagieren (Wellen echt, Farbverlauf im Takt)
     bool autoUpdate = false;  // beim Öffnen der Einstellungen einmal nach Updates suchen
     std::wstring monitors;    // ausgewählte Monitore (Gerätenamen, getrennt durch ';'), leer = nur Hauptmonitor
 };
@@ -141,6 +142,7 @@ static Settings LoadSettings()
     s.size       = std::clamp ((int) GetPrivateProfileIntW (L"Anzeige", L"Groesse", 80, p.c_str()), 30, 100);
     s.secondsBar = GetPrivateProfileIntW (L"Anzeige", L"Sekundenleiste", 1, p.c_str()) != 0;
     s.pixelShift = GetPrivateProfileIntW (L"Anzeige", L"Verschieben", 1, p.c_str()) != 0;
+    s.soundReact = GetPrivateProfileIntW (L"Anzeige", L"AufTonReagieren", 1, p.c_str()) != 0;
     s.autoUpdate = GetPrivateProfileIntW (L"Update", L"Automatisch", 0, p.c_str()) != 0;
     wchar_t buf[1024] = {};
     GetPrivateProfileStringW (L"Anzeige", L"Monitore", L"", buf, 1024, p.c_str());
@@ -159,6 +161,7 @@ static void SaveSettings (const Settings& s)
     WritePrivateProfileStringW (L"Anzeige", L"Groesse", std::to_wstring (s.size).c_str(), p.c_str());
     WritePrivateProfileStringW (L"Anzeige", L"Sekundenleiste", s.secondsBar ? L"1" : L"0", p.c_str());
     WritePrivateProfileStringW (L"Anzeige", L"Verschieben", s.pixelShift ? L"1" : L"0", p.c_str());
+    WritePrivateProfileStringW (L"Anzeige", L"AufTonReagieren", s.soundReact ? L"1" : L"0", p.c_str());
     WritePrivateProfileStringW (L"Anzeige", L"Monitore", s.monitors.c_str(), p.c_str());
     WritePrivateProfileStringW (L"Update", L"Automatisch", s.autoUpdate ? L"1" : L"0", p.c_str());
 }
@@ -267,6 +270,16 @@ static const uint8_t kDigits[10][7] =
 
 static constexpr int kRows = 16, kCols = 64;
 
+// Messwerte des PC-Tons (siehe Audio.h); alles 0 = still oder ausgeschaltet
+struct AudioFrame
+{
+    float  bands[16] = {};   // Frequenzbänder 0..1, links Bass, rechts Höhen
+    float  level     = 0.f;  // Lautstärke 0..1
+    float  beat      = 0.f;  // Bassschlag 1, klingt schnell ab
+    float  presence  = 0.f;  // 0 = still, 1 = Ton läuft (weicher Übergang)
+    double phase     = 0.0;  // aufsummierte Lautstärke (Sekunden bei voller Lautstärke), treibt den Farbverlauf
+};
+
 // Jede LED hat eine Helligkeit (0 = aus, 1 = voll) und optional eine eigene Position im Farbverlauf
 struct LedMatrix
 {
@@ -363,8 +376,9 @@ static void BuildPlasma (LedMatrix& m, float t)
         }
 }
 
-// Wellen: 16 Balken wie ein Equalizer, Höhe aus überlagerten Wellen, oberste LED weich
-static void BuildWaves (LedMatrix& m, float t)
+// Wellen: 16 Balken wie ein Equalizer, Höhe aus überlagerten Wellen, oberste LED weich.
+// Läuft PC-Ton (au->presence > 0), zeigen die Balken die echten Frequenzen (links Bass, rechts Höhen).
+static void BuildWaves (LedMatrix& m, float t, const AudioFrame* au = nullptr)
 {
     m.customPos = true;
     for (int b = 0; b < 16; ++b)
@@ -374,6 +388,8 @@ static void BuildWaves (LedMatrix& m, float t)
                 + 0.22f * std::sin (t * 1.9f + fb * 0.55f)
                 + 0.16f * std::sin (t * 3.3f - fb * 0.9f)
                 + 0.10f * std::sin (t * 5.7f + fb * 1.7f);
+        if (au && au->presence > 0.f)
+            h += (0.04f + 0.96f * au->bands[b] / std::max (au->presence, 0.001f) - h) * au->presence;
         h = std::clamp (h, 0.04f, 1.f) * (float) kRows;
         for (int r = 0; r < kRows; ++r)
         {
@@ -411,11 +427,13 @@ static void BuildScroll (LedMatrix& m, const std::vector<float>& strip, int cols
 // strip = eigener Lauftext, strip2 = fester Lauftext T.2.B (beide fertig gerastert, siehe Gfx.h)
 static void BuildContent (LedMatrix& m, int mode, double t, int speed, bool secondsBar,
                           const std::vector<float>* strip = nullptr, int stripCols = 0,
-                          const std::vector<float>* strip2 = nullptr, int strip2Cols = 0)
+                          const std::vector<float>* strip2 = nullptr, int strip2Cols = 0,
+                          const AudioFrame* au = nullptr)
 {
     SYSTEMTIME st {};
     GetLocalTime (&st);
-    const float at = (float) t * (0.25f + (float) speed * 0.12f);   // Animationszeit
+    // Animationszeit; mit PC-Ton läuft sie je nach Lautstärke bis dreimal so schnell
+    const float at = (float) (t + (au ? au->phase * 2.0 : 0.0)) * (0.25f + (float) speed * 0.12f);
 
     if (mode == 4)
     {
@@ -441,7 +459,7 @@ static void BuildContent (LedMatrix& m, int mode, double t, int speed, bool seco
             else                            BuildDate (m, st, secondsBar);
             break;
         case 2:  BuildPlasma (m, at); break;
-        case 3:  BuildWaves (m, at); break;
+        case 3:  BuildWaves (m, at, au); break;
         case 5:
             if (strip) BuildScroll (m, *strip, stripCols, t, speed);
             break;
