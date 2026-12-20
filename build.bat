@@ -1,4 +1,4 @@
-@rem ScreenSaver v0.6.0 - Build 22 - 2026-12-05
+@rem ScreenSaver v0.6.1 - Build 23 - 2026-12-20
 @echo off
 rem ScreenSaver - Build-Skript (Doppelklick).
 rem Baut build\ScreenSaver.scr, legt es in fertig\ ab und baut danach den Installer (Inno Setup), falls installiert.
@@ -31,17 +31,12 @@ for /f "tokens=3" %%a in ('findstr /C:"#define BSL_VERSION " Source\Version.h') 
 for /f "tokens=3" %%a in ('findstr /C:"#define BSL_BUILD " Source\Version.h') do set "BLD=%%~a"
 echo Version %VER% Build %BLD%
 
-rem Logo ist optional: liegt Resources\Logo.png vor, wird es eingebettet
-set "LOGODEF="
-if exist "Resources\Logo.png" set "LOGODEF=/DHAS_LOGO"
-echo Logo: %LOGODEF%
-
 echo --- Ressourcen
-rc /nologo %LOGODEF% /fo build\app.res Source\app.rc
+rc /nologo /fo build\app.res Source\app.rc
 if errorlevel 1 goto :rcfail
 
 echo --- Kompilieren
-cl /nologo /std:c++17 /O2 /EHsc /W3 /utf-8 /DUNICODE /D_UNICODE %LOGODEF% Source\main.cpp build\app.res /Fo:build\ /Fe:build\ScreenSaver.scr /link /SUBSYSTEM:WINDOWS
+cl /nologo /std:c++17 /O2 /EHsc /W3 /utf-8 /DUNICODE /D_UNICODE Source\main.cpp build\app.res /Fo:build\ /Fe:build\ScreenSaver.scr /link /SUBSYSTEM:WINDOWS
 if errorlevel 1 goto :clfail
 
 if not exist fertig mkdir fertig

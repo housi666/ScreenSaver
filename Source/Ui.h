@@ -1,4 +1,4 @@
-// ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.6.1 · Build 23 · 2026-12-20 · Pre-Alpha (Phase 2)
 // Einstellungsfenster im Carbon-Stil nach Regelwerk (Direct2D, eigene Bedienelemente):
 // glänzende Display-Knöpfe in eigenen Farben mit Klick-Animation, Support, Rechtstexte, Changelog,
 // Phasen-Abzeichen, Update. Kein Tipps-Fenster (Abweichung, siehe Konzept.md).

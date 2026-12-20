@@ -1,4 +1,4 @@
-ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Phase 2 (Pre-Alpha)
+ScreenSaver v0.6.1 · Build 23 · 2026-12-20 · Phase 2 (Pre-Alpha)
 RoadMap · Stand: 05.12.2026 (v0.6.0) · kurz und knapp
 Zeiten = Schweizer Zeit · Umsetzung erst nach Freigabe durch Housi
 
@@ -67,6 +67,7 @@ Mittel
 27.11.2026  v0.3.4: hängende Vorschau-Prozesse behoben, Installer beendet laufende Prozesse und erklärt Task-Manager
 26.11.2026  v0.3.2: Name ScreenSaver, Code auf GitHub housi666/ScreenSaver
 Klein
+20.12.2026  v0.6.1: Code aufgeräumt (ungenutzte Funktionen, alte Namensübernahme, T.2.B-Logos entfernt)
 29.11.2026  Konzept.md und RoadMap.txt auf v0.5.7 nachgeführt
 27.11.2026  v0.5.6: T.2.B-Lauftext mit Leerschlägen, immer in Impact
 23.11.2026  Konzept.md, RoadMap.txt, Changelog.txt angelegt

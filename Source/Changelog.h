@@ -1,4 +1,4 @@
-// ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.6.1 · Build 23 · 2026-12-20 · Pre-Alpha (Phase 2)
 // Changelog im Programm (Regelwerk: eine Liste im Programm, neueste Version zuerst; Typen neu, besser, fix, intern)
 #pragma once
 #include "Common.h"
@@ -10,6 +10,8 @@ static const std::vector<ClVersion>& AppChangelog()
 {
     static const std::vector<ClVersion> v =
     {
+        { L"0.6.1", L"2026-12-20", {
+            { L"intern", L"Aufgeräumt: ungenutzte Funktionen, alte Übernahme vom Namen BildschirmschonerLED und nicht mehr gebrauchte Logos entfernt" } } },
         { L"0.6.0", L"2026-12-05", {
             { L"neu",    L"Auf Ton reagieren: Wellen zeigen die echten Frequenzen der Musik, die am PC läuft" },
             { L"neu",    L"Farbverlauf wandert im Takt der Lautstärke, beim Bassschlag leuchten die LEDs kurz auf" },

@@ -1,7 +1,13 @@
-ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Changelog (vorher Bildschirmschoner LED)
+ScreenSaver v0.6.1 · Build 23 · 2026-12-20 · Changelog (vorher Bildschirmschoner LED)
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.6.1 · Build 23 · 20.12.2026 22:19
+- intern: Aufräumen (Auftrag Housi): ungenutzte Funktion GradH (Gfx.h) und Konstante kModeCount (Common.h) entfernt
+- intern: Übernahme vom alten Namen "BildschirmschonerLED" entfernt (Einstellungsdatei und alte .scr im Installer, nur für Updates von v0.3.1 nötig)
+- intern: Resources\Logo-T2B-1.png und Logo-T2B-2.png entfernt (seit v0.5.5 nicht mehr eingebunden)
+- intern: build.bat bindet Resources\Logo.png immer ein (Schalter HAS_LOGO entfällt)
 
 v0.6.0 · Build 22 · 05.12.2026 11:06
 - neu: Auf Ton reagieren (Wunsch Housi): ScreenSaver misst den Ton, der gerade am PC läuft (WASAPI-Loopback des Standard-Wiedergabegeräts; kein Mikrofon, nichts wird aufgenommen, gespeichert oder gesendet)
