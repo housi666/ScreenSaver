@@ -1,4 +1,4 @@
-// ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.6.1 · Build 23 · 2026-12-20 · Pre-Alpha (Phase 2)
 // Reaktion auf den PC-Ton: WASAPI-Loopback des Standard-Wiedergabegeräts (das, was aus den Lautsprechern kommt).
 // Kein Mikrofon, keine Freigabe nötig. Der Ton wird nur gemessen (Frequenzbänder, Lautstärke, Bassschlag),
 // nie aufgenommen, gespeichert oder gesendet. Läuft in einem eigenen Thread, startet erst bei Bedarf.

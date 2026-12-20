@@ -1,4 +1,4 @@
-ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Phase 2 (Pre-Alpha) – Konzept
+ScreenSaver v0.6.1 · Build 23 · 2026-12-20 · Phase 2 (Pre-Alpha) – Konzept
 
 Status: Phasen 1 bis 3 freigegeben und gebaut, Phase 2 in Arbeit. Neue Punkte erst nach Freigabe durch Housi.
 Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carbon gelesen · [Regelwerk] = aus Rules · [Vorschlag] = neu, zur Entscheidung · [Offen] = ungeklärt
@@ -53,7 +53,7 @@ Legende: [Housi] = von ihm entschieden/gesagt · [Vorlage] = aus RoutedMidi/Carb
 - Mehrere Monitore mit unterschiedlicher Auflösung/Skalierung (DPI) sauber testen.
 - Zeichenregeln und Sprache: Deutsch zuerst, Englisch später (Regelwerk).
 
-## 7. Stand (v0.6.0, Build 22, nachgeführt 05.12.2026)
+## 7. Stand (v0.6.1, Build 23, nachgeführt 20.12.2026)
 - Phase 1 abgeschlossen: .scr mit /s, /c, /p; Carbon-Gerät mit Glasdisplay; LED-Matrix 16 × 64 mit Glow; Pixel-Shift; Monitor-Auswahl; Beenden bei Taste, Klick oder Mausbewegung; seit v0.5.10 auch bei Mausrad und den Seitentasten der Maus (Zurück/Vor, egal wie der Maustreiber sie meldet).
 - Phase 2 (in Arbeit): Einstellungsfenster im Carbon-Stil mit glänzenden Display-Knöpfen, Live-Vorschau und Gerätegrösse (30 bis 100 Prozent).
   - Knopffarben nach Gruppe: Verlauf Magenta, Tempo Blau, Grösse Indigo, Sekundenleiste Petrol, Verschieben Violett, Monitore Grün, Support Wein, Update Neonpink, Phase Gelb; gemeinsamer Lichtstreifen, Klick-Animation beim Loslassen, bei „weniger Bewegung“ ohne Streifen.

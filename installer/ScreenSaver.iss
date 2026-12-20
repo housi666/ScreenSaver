@@ -1,4 +1,4 @@
-; ScreenSaver v0.6.0 · Build 22 · 2026-12-05
+; ScreenSaver v0.6.1 · Build 23 · 2026-12-20
 ; Installer fuer ScreenSaver (Inno Setup 6 oder 7), Aufbau wie RoutedMidi
 ; Updates: gleiche AppId -> neue Version ersetzt die alte (Installer einfach neu starten, Einstellungen bleiben erhalten).
 ; AppVersion und AppBuild werden von build.bat automatisch uebergeben.
@@ -61,10 +61,6 @@ Source: "..\fertig\{#ScrName}"; DestDir: "{sys}"; Flags: ignoreversion
 ; Stattdessen öffnet er den Windows-Dialog, in dem man ScreenSaver selbst auswählt.
 Filename: "{sys}\control.exe"; Parameters: "desk.cpl,,@screensaver"; Description: "Windows-Bildschirmschoner-Einstellungen oeffnen (dort ScreenSaver auswaehlen)"; Flags: postinstall nowait skipifsilent
 Filename: "{sys}\{#ScrName}"; Parameters: "/c"; Description: "ScreenSaver-Einstellungen oeffnen"; Flags: postinstall nowait skipifsilent unchecked
-
-[InstallDelete]
-; alter Name bis v0.3.1
-Type: files; Name: "{sys}\BildschirmschonerLED.scr"
 
 [UninstallDelete]
 Type: files; Name: "{sys}\{#ScrName}"

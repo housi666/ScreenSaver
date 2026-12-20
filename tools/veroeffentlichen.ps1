@@ -1,4 +1,4 @@
-﻿# ScreenSaver v0.6.0 · Build 22 · 2026-12-05
+﻿# ScreenSaver v0.6.1 · Build 23 · 2026-12-20
 # Veröffentlicht auf GitHub (housi666/ScreenSaver): Code pushen und neues Release mit dem Installer aus fertig\.
 # Aufruf über veroeffentlichen.bat. Vorher build.bat ausführen.
 # Das Release heisst vX.Y.Z (Tag), die Datei ScreenSaver-Setup-vX.Y.Z-BuildN.exe (daraus liest die Update-Funktion Version und Build).

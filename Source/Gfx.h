@@ -1,4 +1,4 @@
-// ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.6.1 · Build 23 · 2026-12-20 · Pre-Alpha (Phase 2)
 // Grafik: Direct2D/DirectWrite, Inter aus den Ressourcen, Logo, Gerät mit LED-Matrix
 #pragma once
 #include "Common.h"
@@ -361,19 +361,6 @@ static ID2D1LinearGradientBrush* GradV (ID2D1RenderTarget* rt, float y0, float y
     if (SUCCEEDED (rt->CreateGradientStopCollection (gs, 2, &sc)))
     {
         rt->CreateLinearGradientBrush (D2D1::LinearGradientBrushProperties (D2D1::Point2F (0.f, y0), D2D1::Point2F (0.f, y1)), sc, &b);
-        sc->Release();
-    }
-    return b;
-}
-
-static ID2D1LinearGradientBrush* GradH (ID2D1RenderTarget* rt, float x0, float x1, D2D1_COLOR_F c0, D2D1_COLOR_F c1)
-{
-    D2D1_GRADIENT_STOP gs[2] = { { 0.f, c0 }, { 1.f, c1 } };
-    ID2D1GradientStopCollection* sc = nullptr;
-    ID2D1LinearGradientBrush* b = nullptr;
-    if (SUCCEEDED (rt->CreateGradientStopCollection (gs, 2, &sc)))
-    {
-        rt->CreateLinearGradientBrush (D2D1::LinearGradientBrushProperties (D2D1::Point2F (x0, 0.f), D2D1::Point2F (x1, 0.f)), sc, &b);
         sc->Release();
     }
     return b;

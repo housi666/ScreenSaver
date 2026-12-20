@@ -1,4 +1,4 @@
-// ScreenSaver v0.6.0 · Build 22 · 2026-12-05 · Pre-Alpha (Phase 2)
+// ScreenSaver v0.6.1 · Build 23 · 2026-12-20 · Pre-Alpha (Phase 2)
 // Gemeinsame Teile: Einbindungen, Einstellungen, Monitore, Farbverläufe, LED-Matrix
 #pragma once
 
@@ -74,7 +74,6 @@ struct Settings
 };
 
 static const wchar_t* kModeNames[] = { L"Uhr", L"Uhr + Datum", L"Plasma", L"Wellen", L"Wechseln", L"Laufschrift", L"T.2.B" };
-static const int kModeCount = 7;
 static const wchar_t* kT2BText = L"T  .  2  .  B";  // fester Lauftext des Modus T.2.B (mit Punkten und Leerschlägen)
 static const int kT2BFont = 3;                       // immer Impact (Index in kScrollFontNames)
 
@@ -88,10 +87,6 @@ static std::wstring SettingsPath()
     std::wstring d = std::wstring (dir) + L"\\ScreenSaver";
     CreateDirectoryW (d.c_str(), nullptr);
     const std::wstring ini = d + L"\\Einstellungen.ini";
-    // Übernahme der Einstellungen vom alten Namen "BildschirmschonerLED" (bis v0.3.1)
-    if (GetFileAttributesW (ini.c_str()) == INVALID_FILE_ATTRIBUTES)
-        CopyFileW ((std::wstring (dir) + L"\\BildschirmschonerLED\\Einstellungen.ini").c_str(), ini.c_str(), TRUE);
-
     // Datei als UTF-16 führen, damit die Laufschrift jedes Zeichen speichern kann
     // (Windows schreibt INI-Dateien nur dann in Unicode, wenn sie mit dieser Kennung beginnen)
     HANDLE f = CreateFileW (ini.c_str(), GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
