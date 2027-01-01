@@ -1,5 +1,5 @@
 ScreenSaver v0.6.1 · Build 23 · 2026-12-20 · Phase 2 (Pre-Alpha)
-RoadMap · Stand: 05.12.2026 (v0.6.0) · kurz und knapp
+RoadMap · Stand: 01.01.2027 (v0.6.1) · kurz und knapp
 Zeiten = Schweizer Zeit · Umsetzung erst nach Freigabe durch Housi
 
 FAHRPLAN
@@ -19,7 +19,7 @@ MITTEL
 [ ]
 [ ]
 OPTIONAL
-[ ] Abklären, ob Unity Vorteile bringen würde (01.01.2027)
+[x] Abklären, ob Unity Vorteile bringen würde (01.01.2027, abgeklärt: siehe F14)
 [ ]
 ZUKUNFT
 [ ]
@@ -29,7 +29,8 @@ OFFEN
 -----
 F11 Vorschau im Windows-Dialog (/p) zeigt das Gerät korrekt? (nach v0.3.4 prüfen)
 
-ENTSCHIEDEN (26./27.11.2026)
+ENTSCHIEDEN (26.11.2026 bis 01.01.2027)
+F14 Kein Umbau auf Unity (01.01.2027, Housi): bleibt nativ C++ mit Direct2D. Unity wäre viel grösser, bräuchte eine Start-.scr und einen Umbau von Installer, Einstellungen und Ton-Modul, startet langsamer und verbraucht mehr. Erst wieder prüfen, wenn echte 3D-Szenen gewünscht sind; Glow oder Bloom gehen auch mit Direct3D-Shadern.
 F12 Schrift heisst "Over There" (aus Logo und Icon.svg, 27.11.2026)
 F13 Icon "ss" und Schriftzug aus Logo und Icon.svg, in Silber (27.11.2026); seit v0.5.8 in Hypik aus Icons\ScreenSaver.svg (Regelwerk P58, 29.11.2026)
 F10 Laufschrift: Text selbst eingeben, Schriften Inter, Overthere, Comic Sans MS, Impact (27.11.2026)
